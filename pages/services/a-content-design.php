@@ -10,6 +10,7 @@
                 <h1 class="text-4xl lg:text-5xl font-bold mb-4">A+ Content Design</h1>
                 <p class="text-3xl font-bold text-[#222] mb-6">$40</p>
                 <p class="text-xl text-[#222]/90 mb-8 max-w-2xl mx-auto">Premium Amazon A+ Content that enhances your product pages and boosts conversion rates.</p>
+                <p class="text-base text-[#222]/90 max-w-2xl mx-auto">Great A+ Content works even harder next to genuine reader feedback. See how we help authors <a class="rm-inline-link" href="<?= url('/services/review-management') ?>">build Amazon book reviews</a> the compliant way.</p>
                 <p class="text-[#222]/80 text-lg">2 Revisions Included</p>
             </div>
         </div>

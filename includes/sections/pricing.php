@@ -94,6 +94,12 @@
                         </ul>
                     </a></div>
             </div>
+            <div class="w-full"><a class="rounded-2xl border p-4 sm:p-6 lg:p-8 bg-[#393836] text-white flex flex-col sm:flex-row items-center justify-center relative cursor-pointer hover:opacity-90 transition-opacity block" href="<?= url('/services/review-management') ?>">
+                    <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 justify-center text-center sm:text-left">
+                        <h3 class="text-lg sm:text-xl lg:text-2xl font-bold">Review Management Services</h3><span class="text-xl sm:text-2xl font-bold text-white">Custom quote</span><img src="<?= asset('assets/Arrow-white-C94ZFL5u.svg') ?>" width="36" height="10" loading="lazy" decoding="async" alt="" class="w-4 h-4 sm:w-auto sm:h-auto">
+                        <p class="text-white/80 text-sm sm:text-base">Compliant ARC teams, editorial reviews and review monitoring for your books.</p>
+                    </div>
+                </a></div>
         </div>
     </div>
 </section>

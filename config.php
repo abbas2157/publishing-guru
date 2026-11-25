@@ -74,6 +74,8 @@ const INQUIRY_SERVICES = [
     'book-cover' => 'Book Cover Design',
     'a-content' => 'A+ Content Design',
     'success-accelerator' => 'A-to-Z Book Creation Services',
+    'review-management' => 'Review Management Services',
+    'kdp-coaching-program' => 'KDP Coaching Program (Action Learning Program)',
     'kdp-flipping-web' => 'Sell Your KDP Business (KDP Flipping)',
     'general' => 'General Inquiry',
 ];

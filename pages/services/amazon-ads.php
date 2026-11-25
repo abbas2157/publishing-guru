@@ -10,6 +10,7 @@
                 <h1 class="text-4xl lg:text-5xl font-bold mb-4">Amazon Ads Management</h1>
                 <p class="text-3xl font-bold text-[#222] mb-6">$85/month/book</p>
                 <p class="text-xl text-[#222]/90 mb-8 max-w-2xl mx-auto">Complete PPC strategy &amp; management to maximize your book sales and ROI on Amazon.</p>
+                <p class="text-base text-[#222]/90 max-w-2xl mx-auto">Ads convert better when readers can see honest feedback, so pair your campaigns with our <a class="rm-inline-link" href="<?= url('/services/review-management') ?>">review management services</a>.</p>
             </div>
         </div>
     </section>

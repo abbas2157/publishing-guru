@@ -28,6 +28,19 @@ if ($path !== '/') {
     $path = rtrim($path, '/');
 }
 
+// Permanent redirects for renamed pages. Handled here rather than in .htaccess so the
+// target respects BASE_PATH and stays correct in a subfolder install.
+const PERMANENT_REDIRECTS = [
+    // "Action Learning Program" is still the program's name on the page itself; the URL
+    // uses the words buyers actually search for.
+    '/action-learning-program' => '/kdp-coaching-program',
+    '/kdp-coaching-program.php' => '/kdp-coaching-program',
+];
+if (isset(PERMANENT_REDIRECTS[$path])) {
+    header('Location: ' . url(PERMANENT_REDIRECTS[$path]), true, 301);
+    exit;
+}
+
 // Admin dashboard (/admin, /admin/login, /admin/queries, ...).
 if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     require __DIR__ . '/includes/admin/bootstrap.php';

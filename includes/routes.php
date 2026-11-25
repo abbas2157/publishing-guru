@@ -112,6 +112,77 @@ return [
         'A-to-Z Book Creation Services | Publishing Guru',
         'Fast-track your Amazon KDP publishing success with a complete done-for-you book creation program and intensive support to build a thriving book business.',
         'Success Accelerator'),
+    '/services/review-management' => (function () use ($organizationSchema, $websiteSchema, $servicePackage) {
+        $path = '/services/review-management';
+        $pageUrl = SITE_URL . $path;
+        $title = 'Book Review Management Services for Amazon KDP Authors';
+        $description = 'Ethical review management services for Amazon KDP authors. Get more honest reader reviews, editorial reviews and ratings that build trust. Book a free call.';
+        // Visible FAQ and FAQPage markup come from the same list, so they always match.
+        $faqs = require __DIR__ . '/review-management-faq.php';
+        $offers = [
+            'ARC Reader Team Building', 'Book Launch Review Strategy', 'Editorial Review Submissions',
+            'Goodreads and BookBub Author Presence', 'Review Monitoring and Reporting',
+            'Critical Review and Guideline Reporting', 'Back Matter Review Requests',
+        ];
+        $withoutContext = fn(array $schema) => array_diff_key($schema, ['@context' => true]);
+        return [
+            'view' => 'services/review-management',
+            'name' => 'Review Management Services',
+            'parent' => '/services',
+            'title' => $title,
+            'og_title' => 'Book Review Management Services | Publishing Guru',
+            'description' => $description,
+            // Dedicated 1200x630 share image once it is uploaded; the site default until then.
+            'og_image' => is_file(__DIR__ . '/../assets/og-review-management.jpg') ? 'assets/og-review-management.jpg' : DEFAULT_OG_IMAGE,
+            'og_image_alt' => 'Amazon book review management services by Publishing Guru',
+            'track' => $servicePackage('Review Management'),
+            'schema' => ['review-management-schema' => [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    $withoutContext($organizationSchema),
+                    $withoutContext($websiteSchema),
+                    [
+                        '@type' => 'WebPage',
+                        '@id' => $pageUrl . '#webpage',
+                        'url' => $pageUrl,
+                        'name' => $title,
+                        'description' => $description,
+                        'isPartOf' => ['@id' => SITE_URL . '/#website'],
+                        'about' => ['@id' => $pageUrl . '#service'],
+                        'breadcrumb' => ['@id' => $pageUrl . '#breadcrumb'],
+                        'inLanguage' => 'en-US',
+                        'datePublished' => '2026-11-05',
+                        'dateModified' => '2026-11-05',
+                    ],
+                    [
+                        '@type' => 'Service',
+                        '@id' => $pageUrl . '#service',
+                        'name' => 'Amazon Book Review Management Services',
+                        'serviceType' => 'Book review management services',
+                        'description' => 'Compliant review management for self-published authors and independent publishers: ARC reader teams, launch review strategy, editorial review submissions, Goodreads and BookBub presence, review monitoring and guideline reporting.',
+                        'url' => $pageUrl,
+                        'provider' => ['@id' => SITE_URL . '/#organization'],
+                        'areaServed' => ['@type' => 'Country', 'name' => 'United States'],
+                        'audience' => ['@type' => 'Audience', 'audienceType' => 'Self-published authors and independent publishers'],
+                        'hasOfferCatalog' => [
+                            '@type' => 'OfferCatalog',
+                            'name' => 'Review Management Services',
+                            'itemListElement' => array_map(fn($name) => ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $name]], $offers),
+                        ],
+                    ],
+                    [
+                        '@type' => 'FAQPage',
+                        '@id' => $pageUrl . '#faq',
+                        'mainEntity' => array_map(fn($f) => [
+                            '@type' => 'Question',
+                            'name' => $f['q'],
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
+                        ], $faqs),
+                    ],
+                ],
+            ]],
+        ];
+    })(),
     '/blog' => [
         'view' => 'blog',
         'name' => 'Blog',
@@ -152,6 +223,28 @@ return [
         'description' => 'Schedule a free consultation with our Amazon KDP publishing experts to discuss your book project and discover how we can help you succeed.',
         'track' => ['content_name' => 'Book Free Strategy Call', 'content_category' => 'Consultation'],
     ],
+    // Action Learning Program. Title, description and JSON-LD all come from includes/kcp-config.php,
+    // the same file the page renders from, so the <head> and the visible page can never disagree.
+    '/kdp-coaching-program' => (function () {
+        require_once __DIR__ . '/kcp-helpers.php';
+        $cfg = kcp_cfg();
+        return [
+            'view' => 'kdp-coaching-program',
+            'name' => 'KDP Coaching Program',
+            // Gives the Home > Services > KDP Coaching Program breadcrumb that layout.php builds,
+            // so kcp_schema() deliberately leaves BreadcrumbList out: no duplicate markup.
+            'parent' => '/services',
+            'title' => $cfg['seo']['title'],
+            'og_title' => $cfg['seo']['og_title'],
+            'description' => $cfg['seo']['description'],
+            'robots' => 'index, follow, max-snippet:-1, max-image-preview:large',
+            // Dedicated 1200x630 share image once the client supplies it; the site default until then.
+            'og_image' => is_file(__DIR__ . '/../assets/og-kdp-coaching-program.jpg') ? 'assets/og-kdp-coaching-program.jpg' : DEFAULT_OG_IMAGE,
+            'og_image_alt' => 'Amazon KDP Coaching Program by Publishing Guru',
+            'track' => ['content_name' => 'KDP Coaching Program', 'content_category' => 'Coaching Program'],
+            'schema' => ['kdp-coaching-schema' => kcp_schema()],
+        ];
+    })(),
     '/kdp-flipping-web' => [
         'view' => 'kdp-flipping-web',
         'name' => 'Sell Your KDP Business',

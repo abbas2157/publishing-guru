@@ -22,6 +22,9 @@
             <div class="flex flex-col items-left p-3 sm:p-4"><img src="<?= asset('assets/all-services-accounts-qFcPA8AH.svg') ?>" width="78" height="78" loading="lazy" decoding="async" alt="KDP Account Mergers, Transfers &amp; Asset Sales Support" class="w-12 sm:w-16 h-auto text-accent transition-transform duration-300 hover:scale-110 hover:rotate-3 cursor-pointer">
                 <p class="text-base sm:text-lg font-semibold font-OpenSans text-card-foreground ml-0 mt-3 sm:mt-4">KDP Account Mergers, Transfers &amp; Asset Sales Support</p>
             </div>
+            <a class="flex flex-col items-left p-3 sm:p-4" href="<?= url('/services/review-management') ?>"><img src="<?= asset('assets/all-services-post-publishing-D47CLKUm.svg') ?>" width="78" height="78" loading="lazy" decoding="async" alt="Book Review Management" class="w-12 sm:w-16 h-auto text-accent transition-transform duration-300 hover:scale-110 hover:rotate-3 cursor-pointer">
+                <p class="text-base sm:text-lg font-semibold font-OpenSans text-card-foreground ml-0 mt-3 sm:mt-4 underline underline-offset-4">Book Review Management</p>
+            </a>
         </div>
         <div class=" "><a href="<?= url('/book-call') ?>"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/80 text-hover:text-primary-foreground h-10 px-4 py-2 w-full sm:w-auto"><span class="text-sm sm:text-base">Book Your Free Strategy Call</span><img src="<?= asset('assets/Arrow-dH2l6ufH.svg') ?>" width="37" height="9" loading="lazy" decoding="async" alt="" class="ml-2 w-3 h-3 sm:w-4 sm:h-4"></button></a></div>
     </div>

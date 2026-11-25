@@ -7,6 +7,8 @@ $isNotFound = $page['view'] === '404';
 $meta = $isNotFound ? [] : cms_page_meta($path);
 $title = ($meta['title'] ?? '') ?: ($page['title'] ?? DEFAULT_TITLE);
 $description = ($meta['description'] ?? '') ?: ($page['description'] ?? DEFAULT_DESCRIPTION);
+// Social share title: a route's 'og_title', unless the title was edited in /admin/seo.
+$ogTitle = ($meta['title'] ?? '') ?: ($page['og_title'] ?? $title);
 $canonical = $page['canonical'] ?? SITE_URL . ($path === '/' ? '/' : $path);
 $ogImageFile = $page['og_image'] ?? DEFAULT_OG_IMAGE;
 $ogImage = SITE_URL . '/' . $ogImageFile;
@@ -35,6 +37,7 @@ if (!$isNotFound && $path !== '/') {
     $schemas['breadcrumb-schema'] = [
         '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
+        '@id' => $canonical . '#breadcrumb',
         'itemListElement' => array_map(fn($p, $i) => [
             '@type' => 'ListItem',
             'position' => $i + 1,
@@ -73,7 +76,7 @@ $appConfig = [
     <meta property="og:site_name" content="<?= e(SITE_NAME) ?>" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="<?= e($page['og_type'] ?? 'website') ?>" />
-    <meta property="og:title" content="<?= e($title) ?>" />
+    <meta property="og:title" content="<?= e($ogTitle) ?>" />
     <meta property="og:description" content="<?= e($description) ?>" />
 <?php if (!$isNotFound): ?>
     <meta property="og:url" content="<?= e($canonical) ?>" />
@@ -91,7 +94,7 @@ $appConfig = [
 <?php endif; ?>
     <meta property="og:image:alt" content="<?= e($page['og_image_alt'] ?? SITE_NAME) ?>" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="<?= e($title) ?>" />
+    <meta name="twitter:title" content="<?= e($ogTitle) ?>" />
     <meta name="twitter:description" content="<?= e($description) ?>" />
     <meta name="twitter:image" content="<?= e($ogImage) ?>" />
 

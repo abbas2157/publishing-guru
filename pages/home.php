@@ -43,7 +43,6 @@
                     </div>
                     <ul class="space-y-3 sm:space-y-4 text-base sm:text-lg text-dark-section-foreground/90 mb-6 sm:mb-8">
                         <li class="flex items-center"><img src="<?= icon('bullet') ?>" alt="" class="mr-2 sm:mr-3 w-4 h-4 flex-shrink-0">100+ books launched across multiple Amazon KDP niches</li>
-                        <li class="flex items-center"><img src="<?= icon('bullet') ?>" alt="" class="mr-2 sm:mr-3 w-4 h-4 flex-shrink-0">$XXX,000+ in Revenue Generated for Clients through KDP</li>
                         <li class="flex items-center"><img src="<?= icon('bullet') ?>" alt="" class="mr-2 sm:mr-3 w-4 h-4 flex-shrink-0">25+ Amazon KDP Accounts Sold via Escrow &amp; Flippa</li>
                         <li class="flex items-center"><img src="<?= icon('bullet') ?>" alt="" class="mr-2 sm:mr-3 w-4 h-4 flex-shrink-0">Trusted by authors, publishers, and digital investors</li>
                     </ul><a href="<?= url('/book-call') ?>"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2 w-full sm:w-auto"><span class="text-sm sm:text-base">Book Your Free Strategy Call</span><img src="<?= asset('assets/Arrow-dH2l6ufH.svg') ?>" width="37" height="9" loading="lazy" decoding="async" alt="" class="ml-2 w-3 h-3 sm:w-4 sm:h-4"></button></a>
@@ -74,6 +73,7 @@
                             <option value="proofreading-editing">Proofreading or editing</option>
                             <option value="print-formatting">Print Formatting</option>
                             <option value="cover-design">Cover Design</option>
+                            <option value="review-management">Review Management</option>
                             <option value="general">General Inquiry</option>
                         </select></div>
                     <div class="space-y-2"><textarea class="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-[100px] resize-none" id="home-message" name="message" placeholder="Tell us about what you want" required=""></textarea></div><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md w-full sm:w-auto px-8" type="submit">Get in Touch</button>
