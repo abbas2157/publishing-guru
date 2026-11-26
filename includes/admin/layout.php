@@ -4,10 +4,18 @@
  */
 $newCount = count(array_filter($queries, fn($q) => ($q['status'] ?? 'new') === 'new'));
 $nav = [
-    ['/admin', 'Dashboard', 'dashboard', $adminPath === '/'],
-    ['/admin/queries', 'Queries', 'inbox', str_starts_with($adminPath, '/queries')],
-    ['/admin/blog', 'Blog', 'pen', str_starts_with($adminPath, '/blog')],
-    ['/admin/seo', 'SEO & Content', 'file-text', str_starts_with($adminPath, '/seo')],
+    'Overview' => [
+        ['/admin', 'Dashboard', 'dashboard', $adminPath === '/'],
+    ],
+    'Reports' => [
+        ['/admin/analytics', 'Traffic', 'activity', str_starts_with($adminPath, '/analytics')],
+        ['/admin/search', 'Search performance', 'trending-up', str_starts_with($adminPath, '/search')],
+    ],
+    'Manage' => [
+        ['/admin/queries', 'Queries', 'inbox', str_starts_with($adminPath, '/queries')],
+        ['/admin/blog', 'Blog', 'pen', str_starts_with($adminPath, '/blog')],
+        ['/admin/seo', 'SEO & Content', 'file-text', str_starts_with($adminPath, '/seo')],
+    ],
 ];
 $user = admin_user();
 include __DIR__ . '/head.php';
@@ -23,14 +31,16 @@ include __DIR__ . '/head.php';
         </div>
 
         <nav class="sidebar-nav" aria-label="Admin">
-            <p class="nav-label">Menu</p>
-<?php foreach ($nav as [$href, $label, $icon, $active]): ?>
+<?php foreach ($nav as $group => $links): ?>
+            <p class="nav-label"><?= e($group) ?></p>
+<?php foreach ($links as [$href, $label, $icon, $active]): ?>
             <a href="<?= url($href) ?>" class="nav-link<?= $active ? ' is-active' : '' ?>"<?= $active ? ' aria-current="page"' : '' ?>>
                 <?= admin_icon($icon) ?><span><?= e($label) ?></span>
 <?php if ($icon === 'inbox' && $newCount): ?>
                 <span class="nav-count"><?= $newCount ?></span>
 <?php endif; ?>
             </a>
+<?php endforeach; ?>
 <?php endforeach; ?>
 
             <p class="nav-label">Website</p>
@@ -71,5 +81,8 @@ include __DIR__ . '/head.php';
     </div>
 
     <script src="<?= asset('assets/js/admin.js') ?>" defer></script>
+<?php if (in_array($view, ['dashboard', 'analytics', 'search-console'], true)): ?>
+    <script src="<?= asset('assets/js/charts.js') ?>" defer></script>
+<?php endif; ?>
 </body>
 </html>

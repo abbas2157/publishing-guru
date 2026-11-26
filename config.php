@@ -44,6 +44,24 @@ defined('DB_NAME') || define('DB_NAME', 'publishing_guru');
 defined('DB_USER') || define('DB_USER', 'root');
 defined('DB_PASS') || define('DB_PASS', '');
 
+// --- Traffic reports in /admin (Analytics + Search Console) ------------------
+// Read-only reporting through a Google service account. Put the real values in
+// config.local.php; see docs/google-reporting-setup.md for the ten-minute setup.
+//
+//   GA4_PROPERTY_ID  the numeric GA4 property ID (Admin -> Property details),
+//                    e.g. '480123456' — NOT the G- measurement ID above.
+//   GSC_SITE_URL     the Search Console property exactly as it is listed there:
+//                    'sc-domain:publishinguru.com' for a domain property, or
+//                    'https://publishinguru.com/' for a URL-prefix property.
+// Leave either empty and that report shows setup instructions instead of numbers.
+defined('GA4_PROPERTY_ID') || define('GA4_PROPERTY_ID', '');
+defined('GSC_SITE_URL') || define('GSC_SITE_URL', '');
+// Service-account JSON key. Relative paths resolve from the project root; the
+// default lives in storage/, which is git-ignored and blocked from the web.
+defined('GOOGLE_SERVICE_ACCOUNT_FILE') || define('GOOGLE_SERVICE_ACCOUNT_FILE', 'storage/google-service-account.json');
+// How long a report stays cached before the next page load re-reads Google.
+defined('GOOGLE_CACHE_TTL') || define('GOOGLE_CACHE_TTL', 1800);
+
 // Google Search Console "HTML tag" verification: paste only the content="..." value.
 // (Not needed if the domain is verified with a DNS TXT record instead.)
 defined('GOOGLE_SITE_VERIFICATION') || define('GOOGLE_SITE_VERIFICATION', 'kcIWJ-3vgNVpJjABtSiiPCOEEnC1fb9AI2KGSMe3LaQ');

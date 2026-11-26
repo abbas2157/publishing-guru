@@ -6,6 +6,8 @@
 require __DIR__ . '/functions.php';
 require __DIR__ . '/seo.php';
 require __DIR__ . '/blog.php';
+require __DIR__ . '/reports.php';
+require __DIR__ . '/charts.php';
 
 admin_session_start();
 header('X-Robots-Tag: noindex, nofollow');
@@ -86,9 +88,42 @@ if (preg_match('#^/queries/(\d+)/status$#', $adminPath, $m) && $method === 'POST
 
 $queries = admin_queries();
 
+// "Refresh" re-reads Google once and then drops the flag, so reloading the page
+// afterwards serves the newly cached report instead of calling the API again.
+$reportPaths = ['/', '/analytics', '/search'];
+$refreshReports = in_array($adminPath, $reportPaths, true) && report_force_refresh();
+$refreshRedirect = function () use ($adminPath) {
+    $range = report_range();
+    redirect('/admin' . ($adminPath === '/' ? '' : $adminPath) . '?range=' . rawurlencode($range['key']));
+};
+
 if ($adminPath === '/') {
+    // The dashboard leads with traffic, so load both reports for the chosen period.
+    $range = report_range();
+    $ga = ga_overview($range, $refreshReports);
+    $gsc = gsc_overview($range, $refreshReports);
+    $realtime = ga_realtime($refreshReports);
+    if ($refreshReports) {
+        $refreshRedirect();
+    }
     $view = 'dashboard';
     $pageTitle = 'Dashboard';
+} elseif ($adminPath === '/analytics') {
+    $range = report_range();
+    $ga = ga_overview($range, $refreshReports);
+    if ($refreshReports) {
+        $refreshRedirect();
+    }
+    $view = 'analytics';
+    $pageTitle = 'Traffic';
+} elseif ($adminPath === '/search') {
+    $range = report_range();
+    $gsc = gsc_overview($range, $refreshReports);
+    if ($refreshReports) {
+        $refreshRedirect();
+    }
+    $view = 'search-console';
+    $pageTitle = 'Search performance';
 } elseif ($adminPath === '/queries') {
     $view = 'queries';
     $pageTitle = 'Queries';
