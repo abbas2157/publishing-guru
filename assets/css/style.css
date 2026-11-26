@@ -400,138 +400,349 @@ form[data-contact-form] [aria-invalid=true]:focus{box-shadow:0 0 0 3px hsl(var(-
 /* ==========================================================================
    Action Learning Program — /kdp-coaching-program (pages/kdp-coaching-program.php)
 
-   Ported from the agency package (assets/kcp/kcp.css). Every rule is scoped to .kcp,
-   because the package uses generic names (.card, .btn, .grid, .dark, .outline) that
-   would otherwise collide with the site's Tailwind utilities, and because its resets
-   (body, h1-h3, input, table) must not escape this page.
+   A port of the client's design file (Main.dc.html), whose styles were all inline.
+   Every rule is scoped to .kcp, because the page uses generic names (.card, .btn,
+   .grid, .dark, .outline) that would otherwise collide with the site's Tailwind
+   utilities, and because its resets (h1-h3, input, table) must not escape this page.
+
+   Design tokens, taken from the design file:
+     #f2eee9 page    #222222 ink      #584d3c muted text   #e2d7cf hairline
+     #ffffff surface #efc739 accent   #b9ada0 on-dark mute #fdf3e4 tint
+     #393836 raised-on-dark           #d9d0c5 body-on-dark
    ========================================================================== */
-.kcp{--kcp-bg:#f2eee9;--kcp-ink:#222;--kcp-text:#212121;--kcp-muted:#584d3c;--kcp-line:#e2d7cf;--kcp-soft:#fdf3e4;--kcp-dark2:#393836;--kcp-gold:#efc739;--kcp-white:#fff;
-  background:var(--kcp-bg);color:var(--kcp-text);font:17px/1.65 "Open Sans",system-ui,sans-serif}
+.kcp{--kcp-bg:#f2eee9;--kcp-ink:#222;--kcp-muted:#584d3c;--kcp-line:#e2d7cf;--kcp-white:#fff;
+  --kcp-gold:#efc739;--kcp-mute2:#b9ada0;--kcp-tint:#fdf3e4;--kcp-dark2:#393836;--kcp-ondark:#d9d0c5;
+  background:var(--kcp-bg);color:var(--kcp-ink);font:16px/1.6 "Open Sans",system-ui,sans-serif}
 /* The site header is fixed from md up, so the page has to start below it. */
 @media (min-width:768px){.kcp{padding-top:7.5rem}}
 .kcp *{box-sizing:border-box}
 .kcp img{max-width:100%;height:auto;display:block}
-.kcp h1,.kcp h2,.kcp h3{font-family:"Playfair Display",Georgia,serif;color:var(--kcp-ink);line-height:1.15;margin:0 0 14px}
-.kcp h1{font-size:clamp(34px,5vw,56px);font-weight:400}
-.kcp h2{font-size:clamp(28px,3.4vw,40px)}
-.kcp h3{font-size:22px}
+.kcp h1,.kcp h2,.kcp h3{font-family:"Playfair Display",Georgia,serif;color:inherit;margin:0 0 14px}
+.kcp h1{font-size:clamp(38px,5vw,60px);font-weight:400;line-height:1.08}
+.kcp h2{font-size:clamp(30px,3.6vw,42px);font-weight:700;line-height:1.15}
+.kcp h3{font-size:22px;font-weight:700;line-height:1.25}
 .kcp a{color:var(--kcp-ink)}
+.kcp a:hover{color:var(--kcp-muted)}
 .kcp p{margin:0 0 14px}
 .kcp :focus-visible{outline:3px solid var(--kcp-gold);outline-offset:2px}
-
-.kcp .wrap{max-width:1180px;margin:0 auto;padding:72px 24px}
-.kcp .narrow{max-width:820px}
-.kcp .pt0{padding-top:0}
-.kcp .mt{margin-top:24px}
-.kcp .lead{font-size:19px;color:var(--kcp-muted);max-width:760px}
-.kcp .pill{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--kcp-gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-.kcp .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;border:1.5px solid var(--kcp-ink);background:transparent;color:var(--kcp-ink);font-size:16px;cursor:pointer;transition:background-color .2s,color .2s}
-.kcp .btn.primary{background:var(--kcp-ink);color:var(--kcp-bg)}
-.kcp .btn.primary:hover{background:#000}
-.kcp .btn.gold{background:var(--kcp-gold);border-color:var(--kcp-gold);color:var(--kcp-ink)}
-.kcp .btn.gold:hover{background:#e3b920;border-color:#e3b920}
-.kcp .btn[disabled]{opacity:.6;cursor:wait}
-.kcp .row{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
-.kcp .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.kcp .card{background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:18px;padding:26px}
-.kcp .card.dark{background:var(--kcp-ink);color:var(--kcp-bg);border:0}
-.kcp .card.dark h3{color:var(--kcp-bg)}
-.kcp .card.dark p,.kcp .card.dark li,.kcp .card.dark .small{color:#d9d0c5}
-.kcp .card.dark a{color:var(--kcp-gold)}
-.kcp .card.outline{border:1px solid var(--kcp-dark2)}
-.kcp .gold-text,.kcp .card.dark .gold-text{color:var(--kcp-gold)}
-.kcp .span2{grid-column:span 2}
-@media (max-width:700px){.kcp .span2{grid-column:auto}}
-.kcp .band{background:var(--kcp-soft)}
-.kcp .band.dark{background:var(--kcp-ink);color:var(--kcp-bg)}
-.kcp .band.dark h2,.kcp .band.dark h3{color:var(--kcp-bg)}
-.kcp .band.dark .lead,.kcp .band.dark p{color:#cfc5b8}
-.kcp .band.dark a{color:var(--kcp-gold)}
-
-.kcp .announce{background:var(--kcp-ink);color:var(--kcp-bg);text-align:center;font-size:14px;padding:10px 16px;margin:0}
-.kcp .announce a{color:var(--kcp-gold);font-weight:700;margin-left:6px}
-.kcp .pill.sm{font-size:11px;padding:2px 10px;margin:0 6px 0 0}
-.kcp .crumbs{font-size:14px;color:var(--kcp-muted);padding-top:24px;padding-bottom:0}
-.kcp .crumbs a{color:var(--kcp-muted)}
-.kcp .hero{padding-top:28px}
-.kcp .byline{font-size:14px;color:var(--kcp-muted);margin-top:18px}
-.kcp .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--kcp-muted);margin-bottom:8px}
-.kcp .badges{list-style:none;padding:0;margin:18px 0;display:flex;flex-wrap:wrap;gap:10px}
-.kcp .badges li{background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:999px;padding:6px 14px;font-size:14px}
-.kcp .path{background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:18px;padding:20px 22px;margin-top:22px;max-width:760px}
-.kcp .path ol{list-style:none;counter-reset:p;padding:0;margin:10px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.kcp .path li{counter-increment:p;padding-left:40px;position:relative}
-.kcp .path li::before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--kcp-gold);font-weight:700;display:flex;align-items:center;justify-content:center}
-.kcp .path li b{display:block}
-.kcp .path li span{font-size:14px;color:var(--kcp-muted)}
-
-.kcp .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));border:1px solid var(--kcp-line);border-radius:18px;overflow:hidden;background:var(--kcp-white);margin:0}
-.kcp .facts div{padding:14px 20px;border-bottom:1px solid var(--kcp-line)}
-.kcp .facts dt{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--kcp-muted)}
-.kcp .facts dd{margin:2px 0 0}
-.kcp .stat{font-family:"Playfair Display",serif;font-size:36px;font-weight:700;line-height:1.1}
-.kcp .proof-shot{margin:24px 0 0;padding:14px;background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:18px;max-width:820px}
-.kcp .proof-shot img{border-radius:10px}
-.kcp .proof-shot figcaption{margin-top:10px}
-
-.kcp .table-scroll{overflow-x:auto;border-radius:18px;border:1px solid var(--kcp-line)}
-.kcp table{width:100%;border-collapse:collapse;background:var(--kcp-white);font-size:15px;min-width:640px}
-.kcp th,.kcp td{padding:14px 18px;text-align:left;border-top:1px solid var(--kcp-line);vertical-align:top}
-.kcp thead th{background:var(--kcp-soft);border-top:0}
-.kcp tr.us td{background:#fffbea}
-
-.kcp .price{font-family:"Playfair Display",serif;font-size:46px;font-weight:700;line-height:1}
-.kcp ul.check{list-style:none;padding:0;margin:14px 0}
-.kcp ul.check li{padding-left:28px;position:relative;margin-bottom:8px}
-.kcp ul.check li::before{content:"\2713";position:absolute;left:0;font-weight:700}
-.kcp ul.cross li::before{content:"\2715"}
-.kcp ol.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.kcp ol.steps li{counter-increment:s;border:1px solid var(--kcp-dark2);border-radius:18px;padding:24px}
-.kcp ol.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:"Playfair Display",serif;font-size:36px;font-weight:700;color:var(--kcp-gold)}
-.kcp .timeline{border-left:3px solid var(--kcp-gold);padding-left:24px;margin:24px 0}
-.kcp .timeline div{margin-bottom:22px}
-.kcp .timeline b{display:block;font-family:"Playfair Display",serif;font-size:20px;color:var(--kcp-bg)}
-.kcp .num{font-family:"Playfair Display",serif;font-size:30px;font-weight:700;color:var(--kcp-gold);margin:0 0 6px}
-.kcp .note{border-left:4px solid var(--kcp-gold);background:var(--kcp-white);padding:16px 20px;border-radius:0 12px 12px 0;margin:20px 0}
-.kcp .sources{font-size:13px;color:var(--kcp-muted);margin-top:12px}
 .kcp .small{font-size:14px;color:var(--kcp-muted)}
 .kcp .center{text-align:center}
-.kcp .row.center{justify-content:center}
-.kcp .center .lead{margin-left:auto;margin-right:auto}
-.kcp .disclaimer{padding-top:0}
+.kcp .mt{margin-top:28px}
 
-/* YouTube facade: nothing reaches YouTube until the visitor presses play. */
-.kcp .yt{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:16/9}
-.kcp .yt img{width:100%;height:100%;object-fit:cover;opacity:.9}
-.kcp .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#e00;border-radius:12px}
-.kcp .yt-play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
-.kcp .yt:hover .yt-play{background:#f00}
+/* --- layout ------------------------------------------------------------- */
+.kcp .wrap{max-width:1240px;margin:0 auto;padding:88px 24px}
+.kcp .narrow{max-width:820px}
+.kcp .pt0{padding-top:0}
+.kcp .lead{font-size:18px;color:var(--kcp-muted);max-width:680px}
+.kcp .band{background:var(--kcp-tint)}
+.kcp .band.dark{background:var(--kcp-ink);color:var(--kcp-bg)}
+.kcp .band.dark .lead,.kcp .band.dark .small{color:var(--kcp-mute2)}
+.kcp .band.dark p{color:var(--kcp-ondark)}
+.kcp .band.dark a{color:var(--kcp-gold)}
+.kcp .row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.kcp .row.center,.kcp .center .row{justify-content:center}
+/* --kcp-min lets a section widen its own columns without a new class. */
+.kcp .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--kcp-min,260px)),1fr))}
+.kcp .span2{grid-column:span 2}
+@media (max-width:700px){.kcp .span2{grid-column:auto}}
+
+/* --- type accents ------------------------------------------------------- */
+/* Section eyebrows are accent pills in the design. */
+.kcp .pill,.kcp .eyebrow{display:inline-block;align-self:flex-start;padding:6px 14px;border-radius:999px;
+  background:var(--kcp-gold);color:var(--kcp-ink);font-size:13px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;margin:0 0 14px;width:auto}
+.kcp .pill.sm{font-size:12px;padding:2px 10px;margin:0 6px 0 0;letter-spacing:.06em}
+.kcp .band.dark .eyebrow,.kcp .band.dark .pill{color:var(--kcp-ink)}
+.kcp .stat{font-family:"Playfair Display",Georgia,serif;font-size:34px;font-weight:700;line-height:1.1}
+.kcp .price{font-family:"Playfair Display",Georgia,serif;font-size:52px;font-weight:700;line-height:1}
+.kcp .num{font-family:"Playfair Display",Georgia,serif;font-size:44px;font-weight:700;line-height:1;color:var(--kcp-gold)}
+.kcp .gold-text{color:var(--kcp-gold)}
+
+/* --- buttons ------------------------------------------------------------ */
+.kcp .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  padding:0 26px;border-radius:6px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;
+  border:1.5px solid var(--kcp-ink);background:transparent;color:var(--kcp-ink);
+  transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+.kcp .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(34,34,34,.18);color:var(--kcp-ink)}
+.kcp .btn.primary{background:var(--kcp-ink);border-color:var(--kcp-ink);color:var(--kcp-bg)}
+.kcp .btn.primary:hover{color:var(--kcp-bg)}
+.kcp .btn.gold{background:var(--kcp-gold);border-color:var(--kcp-gold);color:var(--kcp-ink)}
+.kcp .btn.w-full,.kcp .btn.block{width:100%}
+.kcp .btn[disabled]{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+/* On dark bands the outlined button needs a light edge to stay visible. */
+.kcp .band.dark .btn,.kcp .card.dark .btn{border-color:var(--kcp-bg);color:var(--kcp-bg)}
+.kcp .band.dark .btn:hover,.kcp .card.dark .btn:hover{color:var(--kcp-bg)}
+.kcp .band.dark .btn.primary,.kcp .card.dark .btn.primary{background:var(--kcp-bg);border-color:var(--kcp-bg);color:var(--kcp-ink)}
+.kcp .band.dark .btn.primary:hover,.kcp .card.dark .btn.primary:hover{color:var(--kcp-ink)}
+.kcp .band.dark .btn.gold,.kcp .card.dark .btn.gold{border-color:var(--kcp-gold);color:var(--kcp-ink)}
+
+/* --- cards -------------------------------------------------------------- */
+.kcp .card{background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:20px;padding:28px;
+  transition:transform .2s ease,box-shadow .2s ease}
+.kcp .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(34,34,34,.12)}
+.kcp .card.dark{background:var(--kcp-ink);color:var(--kcp-bg);border-color:transparent}
+.kcp .card.dark p,.kcp .card.dark li{color:var(--kcp-ondark)}
+.kcp .card.dark .small{color:var(--kcp-mute2)}
+.kcp .card.dark a{color:var(--kcp-gold)}
+/* "Is this for you?" cards are dashed outlines on the page background. */
+.kcp .card.outline{background:transparent;border:1.5px dashed var(--kcp-mute2)}
+.kcp .band.dark .card{background:var(--kcp-dark2);border-color:transparent;color:var(--kcp-bg)}
+.kcp .band.dark .card p,.kcp .band.dark .card li{color:var(--kcp-ondark)}
+.kcp .band.dark .card.outline{background:transparent;border:1px solid var(--kcp-dark2)}
+/* Repeated under .band.dark so it outranks the dark-band card rule above. */
+.kcp .card.gold,.kcp .band.dark .card.gold{background:var(--kcp-gold);color:var(--kcp-ink);border-color:transparent}
+.kcp .card.gold p,.kcp .card.gold li,.kcp .card.gold .small,
+.kcp .band.dark .card.gold p,.kcp .band.dark .card.gold li,.kcp .band.dark .card.gold .small{color:var(--kcp-ink)}
+.kcp .card.gold .num,.kcp .band.dark .card.gold .num{color:var(--kcp-ink)}
+.kcp .card h3{margin-bottom:10px}
+
+/* --- hero --------------------------------------------------------------- */
+.kcp .crumbs{font-size:14px;color:var(--kcp-muted);padding-top:24px;padding-bottom:0}
+.kcp .crumbs a{color:var(--kcp-muted)}
+.kcp .hero{padding-top:40px;display:grid;gap:56px;align-items:center;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.kcp .hero>*{min-width:0}
+.kcp .hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+.kcp .hero h1{margin-bottom:18px}
+.kcp .hero .lead{font-size:19px;max-width:560px}
+.kcp .badges{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px;
+  font-size:15px;color:var(--kcp-muted)}
+.kcp .badges li{display:flex;align-items:center;gap:8px}
+.kcp .badges b{color:var(--kcp-ink)}
+.kcp .byline{font-size:14px;color:var(--kcp-muted);margin-top:22px}
+/* The dark "your 45-day path" panel beside the hero copy. */
+.kcp .path{background:var(--kcp-ink);color:var(--kcp-bg);border-radius:28px;padding:36px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:440px}
+.kcp .path>p:first-child{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--kcp-mute2);margin:0}
+.kcp .path ol{list-style:none;counter-reset:p;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.kcp .path li{counter-increment:p;display:flex;gap:14px;align-items:center;padding:16px 18px;
+  border-radius:16px;background:var(--kcp-dark2)}
+.kcp .path li::before{content:counter(p);flex:none;width:36px;height:36px;border-radius:18px;
+  background:var(--kcp-bg);color:var(--kcp-ink);display:flex;align-items:center;justify-content:center;font-weight:700}
+.kcp .path li>span{display:block;color:var(--kcp-mute2);font-size:14px}
+.kcp .path li b{display:block;color:var(--kcp-bg);font-size:16px;font-weight:700}
+.kcp .path .path-tag{font-family:"Playfair Display",Georgia,serif;font-size:22px;line-height:1.35;
+  color:var(--kcp-bg);margin:0}
+
+/* --- announcement bar --------------------------------------------------- */
+.kcp .announce{background:var(--kcp-ink);color:var(--kcp-bg);text-align:center;font-size:14px;
+  padding:10px 24px;margin:0}
+.kcp .announce a{color:var(--kcp-gold);font-weight:600;margin-left:6px;text-decoration:underline;
+  text-underline-offset:3px}
+
+/* --- facts table (at a glance) ------------------------------------------ */
+.kcp .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+  border:1px solid var(--kcp-line);border-radius:20px;overflow:hidden;background:var(--kcp-white);margin:0}
+.kcp .facts>div{padding:20px 24px;border-top:1px solid var(--kcp-line)}
+.kcp .facts>div:first-child,.kcp .facts>div:nth-child(2),.kcp .facts>div:nth-child(3){border-top:0}
+@media (max-width:1060px){.kcp .facts>div:nth-child(3){border-top:1px solid var(--kcp-line)}}
+@media (max-width:719px){.kcp .facts>div:nth-child(2){border-top:1px solid var(--kcp-line)}}
+.kcp .facts dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--kcp-muted);margin-bottom:4px}
+.kcp .facts dd{margin:0}
+
+/* --- founder / proof ---------------------------------------------------- */
+.kcp .founder{display:grid;gap:48px;align-items:center;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.kcp .founder>*{min-width:0}
+.kcp .proof-shot{position:relative;background:var(--kcp-white);border-radius:20px;padding:14px;margin:0;
+  box-shadow:0 18px 40px rgba(34,34,34,.12);transform:rotate(-1.5deg)}
+.kcp .proof-shot img{border-radius:10px;width:100%}
+.kcp .proof-shot figcaption{margin-top:12px;font-size:13px;color:var(--kcp-muted);text-align:center}
+.kcp .proof-shot .verified{position:absolute;right:-10px;top:-14px;display:inline-flex;align-items:center;
+  gap:6px;padding:6px 14px;border-radius:999px;background:var(--kcp-ink);color:var(--kcp-gold);
+  font-size:13px;font-weight:700}
+/* 2x2 stat grid; one tile is dark with an accent figure. */
+.kcp .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px;padding:0;list-style:none}
+.kcp .stats>*{background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:16px;padding:18px 20px}
+.kcp .stats>*:nth-child(3){background:var(--kcp-ink);border-color:transparent;color:var(--kcp-bg)}
+.kcp .stats>*:nth-child(3) .stat{color:var(--kcp-gold)}
+.kcp .stats>*:nth-child(3) p{color:var(--kcp-mute2)}
+.kcp .stats p{font-size:14px;color:var(--kcp-muted);margin:0}
+
+/* --- video cards -------------------------------------------------------- */
+/* The thumbnail runs to the card edge, with the title below it. */
+.kcp .card.video{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.kcp .card.video .yt{border-radius:0}
+.kcp .card.video .vbody{padding:22px 24px}
+.kcp .card.video .vbody h3{margin-bottom:8px}
+.kcp .yt{display:block;position:relative;width:100%;padding:0;border:0;background:var(--kcp-ink);
+  border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:16/9}
+.kcp .yt img{width:100%;height:100%;object-fit:cover}
+.kcp .yt::after{content:"";position:absolute;inset:0;background:rgba(34,34,34,.18)}
+.kcp .yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;
+  width:76px;height:76px;border-radius:38px;background:var(--kcp-gold);
+  box-shadow:0 0 0 10px rgba(239,199,57,.3);transition:transform .2s ease}
+/* The play triangle, drawn with borders so it needs no extra markup. */
+.kcp .yt-play::before{content:"";position:absolute;left:52%;top:50%;transform:translate(-50%,-50%);
+  border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--kcp-ink)}
+.kcp .yt:hover .yt-play{transform:translate(-50%,-50%) scale(1.06)}
 .kcp .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.kcp .yt-fallback{margin-top:10px}
+.kcp .yt-fallback{margin:14px 0 0;font-size:14px;font-weight:600}
+.kcp .yt-fallback a{color:var(--kcp-muted);text-decoration:none}
 
-.kcp details{background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-.kcp summary{font-weight:600;cursor:pointer;list-style:none}
+/* --- checklists --------------------------------------------------------- */
+.kcp .check{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.kcp .check li{position:relative;padding-left:30px}
+/* Tick drawn from two borders, rotated: no icon font, no extra markup. */
+.kcp .check li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:6px;
+  border-left:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(-45deg)}
+.kcp .cross{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.kcp .cross li{position:relative;padding-left:30px}
+.kcp .cross li::before{content:"\00d7";position:absolute;left:6px;top:0;font-size:18px;line-height:1.4}
+.kcp .us{list-style:none;padding:0;margin:0}
+
+/* --- programs ----------------------------------------------------------- */
+.kcp .programs{display:grid;gap:24px;align-items:stretch;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.kcp .programs>.card{display:flex;flex-direction:column;gap:20px;border-radius:24px;padding:36px 32px;position:relative}
+.kcp .programs>.card .check{flex-grow:1;margin:0}
+.kcp .programs>.card>*{margin:0}
+.kcp .programs .featured{box-shadow:0 0 0 3px var(--kcp-gold)}
+.kcp .programs .featured:hover{box-shadow:0 0 0 3px var(--kcp-gold),0 16px 34px rgba(34,34,34,.18)}
+.kcp .programs .ribbon{position:absolute;top:-14px;left:32px;padding:5px 14px;border-radius:999px;
+  background:var(--kcp-gold);color:var(--kcp-ink);font-size:12px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase}
+.kcp .programs .tier{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--kcp-muted);display:block}
+.kcp .programs .card.dark .tier{color:var(--kcp-gold)}
+.kcp .best-for{padding:10px 14px;border-radius:10px;background:var(--kcp-tint);font-size:14px}
+.kcp .card.dark .best-for{background:var(--kcp-dark2);color:var(--kcp-bg)}
+.kcp .programs .foot{padding-top:18px;border-top:1px solid var(--kcp-line);font-size:14px;color:var(--kcp-muted)}
+.kcp .card.dark .foot{border-top-color:var(--kcp-dark2);color:var(--kcp-mute2)}
+
+/* --- "every big question" cards ----------------------------------------- */
+.kcp .qhead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.kcp .qhead h3{margin:0;font-size:26px}
+.kcp .got{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;
+  color:var(--kcp-gold);margin:0}
+.kcp .got::before{content:"";flex:none;width:12px;height:6px;border-left:2px solid currentColor;
+  border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-2px)}
+.kcp .card.gold .got{color:var(--kcp-ink);font-weight:700}
+
+/* --- comparison tables -------------------------------------------------- */
+.kcp .table-scroll{overflow-x:auto;border:1px solid var(--kcp-line);border-radius:20px;
+  background:var(--kcp-white);margin:0 0 20px}
+.kcp .table-scroll table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+.kcp .table-scroll thead tr{background:var(--kcp-tint);text-align:left}
+.kcp .table-scroll th,.kcp .table-scroll td{padding:16px 24px;text-align:left}
+.kcp .table-scroll thead th{font-weight:600;padding:18px 24px}
+.kcp .table-scroll tbody tr{border-top:1px solid var(--kcp-line)}
+.kcp .table-scroll tbody th{font-weight:500}
+/* The row for our own offer in the cost comparison. */
+.kcp .table-scroll tbody tr.us{background:var(--kcp-tint)}
+
+/* --- timeline ----------------------------------------------------------- */
+.kcp .timeline{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.kcp .timeline>*{flex:1 1 280px;background:var(--kcp-ink);color:var(--kcp-bg);border-radius:16px;
+  padding:24px;font-size:15px}
+.kcp .timeline>* b{display:block;margin-bottom:8px;font-family:"Playfair Display",Georgia,serif;
+  font-size:20px;font-weight:700;color:var(--kcp-gold)}
+.kcp .band.dark .timeline>*{background:var(--kcp-dark2)}
+
+/* --- numbered steps ----------------------------------------------------- */
+/* Numerals come from a counter, so the markup stays a plain <ol>. */
+.kcp .steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  margin:0;padding:0;list-style:none;counter-reset:step}
+.kcp .steps li{counter-increment:step;border:1px solid var(--kcp-line);border-radius:20px;padding:28px;
+  background:var(--kcp-white)}
+.kcp .steps li::before{content:"0" counter(step);display:block;margin-bottom:10px;
+  font-family:"Playfair Display",Georgia,serif;font-size:40px;font-weight:700;line-height:1;
+  color:var(--kcp-gold)}
+.kcp .band.dark .steps li{border-color:var(--kcp-dark2);background:transparent}
+.kcp .steps h3{font-size:19px;font-family:"Open Sans",system-ui,sans-serif;font-weight:700;margin-bottom:8px}
+.kcp .steps p{margin:0;font-size:15px}
+
+/* --- highlight panels (webinar, community, ads focus) ------------------- */
+.kcp .panel{border-radius:20px;padding:48px 40px;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:32px;margin:0}
+.kcp .panel>div{flex:1 1 520px;min-width:0}
+.kcp .panel.gold{background:var(--kcp-gold);color:var(--kcp-ink)}
+.kcp .panel.gold p{color:var(--kcp-ink)}
+.kcp .panel.dark{background:var(--kcp-ink);color:var(--kcp-bg)}
+.kcp .panel.dark p{color:var(--kcp-mute2)}
+.kcp .panel.dark .pill,.kcp .panel.dark .eyebrow{background:var(--kcp-gold);color:var(--kcp-ink)}
+.kcp .panel.gold .pill,.kcp .panel.gold .eyebrow{background:var(--kcp-ink);color:var(--kcp-bg)}
+.kcp .panel h2,.kcp .panel h3{margin-bottom:10px}
+/* Closing call to action. */
+.kcp .closing{background:var(--kcp-tint);border-radius:28px;padding:56px 40px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:8px}
+.kcp .closing .row{justify-content:center}
+
+/* --- FAQ ---------------------------------------------------------------- */
+.kcp details{background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:16px;
+  padding:18px 22px;margin-bottom:14px}
+.kcp summary{font-weight:600;font-size:16px;cursor:pointer;list-style:none;display:flex;
+  justify-content:space-between;align-items:center;gap:12px}
 .kcp summary::-webkit-details-marker{display:none}
-.kcp summary h3{display:inline;font-family:"Open Sans",system-ui,sans-serif;font-size:17px;font-weight:600;margin:0}
-.kcp details p{margin:10px 0 0;color:var(--kcp-muted)}
+/* The question stays an <h3> for the document outline, but reads as body text. */
+.kcp summary h3{margin:0;font-family:"Open Sans",system-ui,sans-serif;font-size:16px;font-weight:600;
+  line-height:1.4}
+/* Chevron drawn from borders, rotated on open. */
+.kcp summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;
+  border-right:2px solid var(--kcp-ink);border-bottom:2px solid var(--kcp-ink);
+  transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease}
+.kcp details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.kcp details p{margin:10px 0 0;color:var(--kcp-muted);font-size:15px}
+.kcp details p:last-child{margin-bottom:0}
 
-.kcp .kcp-form{display:grid;gap:14px;align-content:start}
-.kcp .kcp-form label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
-.kcp .kcp-form input,.kcp .kcp-form select,.kcp .kcp-form textarea{min-height:46px;padding:10px 12px;border:1px solid #b9ada0;border-radius:10px;font:inherit;background:var(--kcp-white);width:100%}
-.kcp .kcp-form button[role=combobox]{min-height:46px;border:1px solid #b9ada0;border-radius:10px;background:var(--kcp-white);font:inherit;text-align:left}
+/* --- contact form ------------------------------------------------------- */
+.kcp .kcp-form{display:flex;flex-direction:column;gap:18px;border-radius:24px;padding:36px}
+.kcp .kcp-form label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.kcp .kcp-form input,.kcp .kcp-form select,.kcp .kcp-form textarea,
+.kcp .kcp-form button[role=combobox]{width:100%;min-height:48px;padding:12px 14px;
+  border:1px solid var(--kcp-mute2);border-radius:12px;background:var(--kcp-white);
+  font:inherit;font-weight:400;color:var(--kcp-ink)}
+.kcp .kcp-form textarea{min-height:120px;resize:vertical}
+.kcp .kcp-form button[role=combobox]{display:flex;align-items:center;justify-content:space-between;
+  gap:8px;text-align:left;cursor:pointer}
+.kcp .kcp-form input:focus,.kcp .kcp-form select:focus,.kcp .kcp-form textarea:focus{
+  outline:2px solid var(--kcp-ink);outline-offset:-1px;border-color:var(--kcp-ink)}
 .kcp .kcp-form .btn{width:100%}
+/* The contact column and the form should not stretch to each other's height. */
+.kcp #contact .grid{align-items:start;--kcp-min:440px}
 
-/* Preview mode only (?preview=<KCP_PREVIEW_KEY>): what is still missing, and why. */
-.kcp .todo{background:#ffe08a;color:#222;padding:0 4px;border-radius:4px;font-weight:600}
-.kcp .bp{display:block;margin:0 0 18px;padding:12px 16px;border:2px dashed #c0392b;border-radius:10px;background:#fff6f4;color:#7a1f14;font:14px/1.55 "Open Sans",sans-serif}
-.kcp .bp b{display:block;font-size:15px;margin-bottom:4px}
+/* --- editorial bits ----------------------------------------------------- */
+.kcp .sources{font-size:14px;color:var(--kcp-muted)}
+.kcp .sources a{color:var(--kcp-muted)}
+.kcp .disclaimer{font-size:13px;color:var(--kcp-muted)}
+/* Pull-out callout inside body copy. */
+.kcp .note{background:var(--kcp-tint);border-left:4px solid var(--kcp-gold);border-radius:0 12px 12px 0;
+  padding:16px 20px;margin:20px 0}
+/* Preview-only implementation notes (?preview=KCP_PREVIEW_KEY). */
+.kcp .bp{background:#fff8d6;border:1px dashed #c8a800;border-radius:10px;padding:10px 14px;
+  font-size:13px;color:#5a4a00;margin:0 0 16px}
+.kcp .bp b{display:block}
 
-.kcp .wa-float{position:fixed;right:18px;bottom:18px;z-index:25;background:#25d366;color:#0b3d1f;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.kcp .sticky-cta{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:var(--kcp-ink);display:none;z-index:20}
-.kcp .sticky-cta a{display:block;text-align:center;color:var(--kcp-ink);background:var(--kcp-gold);border-radius:6px;padding:12px;font-weight:700;text-decoration:none}
+/* --- floating UI -------------------------------------------------------- */
+/* The WhatsApp float is site-wide (includes/toasters.php), so this page adds none.
+   Only the mobile sticky bar below belongs to the page. */
+.kcp .sticky-cta{display:none}
+
+/* --- responsive --------------------------------------------------------- */
+@media (max-width:900px){
+  .kcp .panel{padding:36px 28px}
+  .kcp .closing{padding:40px 24px}
+}
 @media (max-width:700px){
-  .kcp .sticky-cta{display:block}
+  .kcp .wrap{padding:56px 18px}
+  .kcp .hero{padding-top:24px;gap:36px}
+  .kcp .path{min-height:0;padding:28px;border-radius:20px}
+  .kcp .card{padding:24px}
+  .kcp .programs>.card{padding:28px 24px}
+  .kcp .stats{grid-template-columns:1fr}
+  .kcp .stats>*:nth-child(3){background:var(--kcp-ink)}
+  .kcp .proof-shot{transform:none}
+  .kcp .kcp-form{padding:24px}
+  .kcp .btn{width:100%}
+  .kcp .row .btn{flex:1 1 100%}
+  /* The sticky bar sits over the end of the page, so leave room for it. */
   .kcp{padding-bottom:70px}
-  .kcp .wrap{padding:52px 18px}
-  .kcp .wa-float{bottom:84px;right:12px;padding:10px 14px;font-size:14px}
+  .kcp .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:49;gap:10px;
+    padding:10px 14px;background:var(--kcp-ink)}
+  .kcp .sticky-cta .btn{min-height:44px;flex:1 1 0;padding:0 12px;font-size:14px}
+  /* Lift the site-wide floating actions clear of that bar. :has() keeps this to
+     this page, since .floating-actions lives in the layout, outside .kcp. */
+  body:has(.kcp) .floating-actions{bottom:82px}
 }

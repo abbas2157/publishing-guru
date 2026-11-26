@@ -42,30 +42,32 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
 
     <!-- 3. HERO -->
     <section id="hero" class="wrap hero">
-        <?= kcp_note('Hero', 'Targets "amazon kdp coaching program" and "kdp coaching". The first paragraph is a complete answer that search engines and AI tools can quote.') ?>
-        <span class="pill">Action Learning Program</span>
-        <h1><?= e($c['seo']['h1']) ?></h1>
-        <p class="lead">The Action Learning Program by <?= e($s['brand']) ?> is Amazon KDP coaching with a done-for-you launch. Our team researches, writes, designs and publishes 1, 2 or 3 books on your own KDP account within <?= $days ?> days, while you learn every step in live workshops, with special focus on Amazon Ads. Programs cost <?= e($priceList) ?>.</p>
-        <div class="row">
-            <a class="btn primary" href="#programs">View Programs</a>
-            <a class="btn" href="#contact">Book Your Free Strategy Call</a>
+        <div class="hero-copy">
+            <?= kcp_note('Hero', 'Targets "amazon kdp coaching program" and "kdp coaching". The first paragraph is a complete answer that search engines and AI tools can quote.') ?>
+            <span class="pill">Action Learning Program</span>
+            <h1><?= e($c['seo']['h1']) ?></h1>
+            <p class="lead">The Action Learning Program by <?= e($s['brand']) ?> is Amazon KDP coaching with a done-for-you launch. Our team researches, writes, designs and publishes 1, 2 or 3 books on your own KDP account within <?= $days ?> days, while you learn every step in live workshops, with special focus on Amazon Ads. Programs cost <?= e($priceList) ?>.</p>
+            <div class="row">
+                <a class="btn gold" href="#programs">View Programs</a>
+                <a class="btn" href="#contact">Book Your Free Strategy Call</a>
+            </div>
+            <p class="small">No payment before your free discovery call · <?= $days ?> days from payment to launch · Your account, your copyright, your royalties</p>
+            <ul class="badges">
+                <li><b><?= $days ?> days</b> payment to delivery</li>
+                <li><b>1, 2 or 3 books</b> launched</li>
+                <li><b>Hands-on</b> Amazon Ads training</li>
+            </ul>
+            <p class="byline">By <a href="#founder"><?= e($c['founder']['name']) ?></a>, <?= e($c['founder']['job_title']) ?>, <?= e($s['brand']) ?> · Updated <time datetime="<?= e($s['updated']) ?>"><?= e($updatedHuman) ?></time></p>
         </div>
-        <p class="small">No payment before your free discovery call · <?= $days ?> days from payment to launch · Your account, your copyright, your royalties</p>
-        <ul class="badges">
-            <li><b><?= $days ?> days</b> payment to delivery</li>
-            <li><b>1, 2 or 3 books</b> launched</li>
-            <li><b>Hands-on</b> Amazon Ads training</li>
-        </ul>
         <div class="path">
-            <p class="small"><b>Your <?= $days ?>-day path</b></p>
+            <p>Your <?= $days ?>-day path</p>
             <ol>
-                <li><b>Research &amp; write</b><span>Profitable niche, keywords, manuscript</span></li>
-                <li><b>Design &amp; publish</b><span>Formatting, cover, A+ Content, KDP upload</span></li>
-                <li><b>Launch &amp; learn ads</b><span>Amazon Ads setup plus training workshops</span></li>
+                <li><span><b>Research &amp; write</b>Profitable niche, keywords, manuscript</span></li>
+                <li><span><b>Design &amp; publish</b>Formatting, cover, A+ Content, KDP upload</span></li>
+                <li><span><b>Launch &amp; learn ads</b>Amazon Ads setup plus training workshops</span></li>
             </ol>
-            <p class="small">You don't just get a book. You learn how to do it again.</p>
+            <p class="path-tag">You don't just get a book. You learn how to do it again.</p>
         </div>
-        <p class="byline">By <a href="#founder"><?= e($c['founder']['name']) ?></a>, <?= e($c['founder']['job_title']) ?>, <?= e($s['brand']) ?> · Updated <time datetime="<?= e($s['updated']) ?>"><?= e($updatedHuman) ?></time></p>
     </section>
 
     <!-- 4. AT A GLANCE -->
@@ -102,16 +104,18 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
         <p class="lead">Learn how the KDP business works and hear from people who've worked with us.</p>
         <div class="grid">
 <?php foreach ($pr['videos'] as $v): ?>
-            <div class="card">
-                <h3><?= e($v['title']) ?></h3>
+            <div class="card video">
                 <button class="yt" type="button" data-yt="<?= e($v['id']) ?>" aria-label="Play video: <?= e($v['title']) ?>">
                     <img src="<?= asset($v['thumb']) ?>" alt="<?= e($v['alt']) ?>" width="1280" height="720" loading="lazy" decoding="async">
                     <span class="yt-play" aria-hidden="true"></span>
                 </button>
-                <p class="small yt-fallback"><a href="https://www.youtube.com/watch?v=<?= e($v['id']) ?>" target="_blank" rel="noopener">Watch on YouTube</a></p>
+                <div class="vbody">
+                    <h3><?= e($v['title']) ?></h3>
 <?php if (kcp_show($v['summary'])): ?>
-                <p class="small"><?= kcp_val($v['summary'], 'one-line summary') ?></p>
+                    <p class="small"><?= kcp_val($v['summary'], 'one-line summary') ?></p>
 <?php endif; ?>
+                    <p class="yt-fallback"><a href="https://www.youtube.com/watch?v=<?= e($v['id']) ?>" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+                </div>
             </div>
 <?php endforeach; ?>
         </div>
@@ -120,37 +124,38 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
     <!-- 6. FOUNDER -->
     <section id="founder" class="wrap">
         <?= kcp_note('Meet the founder + Flippa', 'Verifiable proof only. Fill flippa_as_of, the founder photo, a quote and the extra same_as links in kcp-config.php.') ?>
-        <p class="eyebrow">Meet the founder</p>
-        <h2>Learn from a Proven KDP Professional</h2>
-        <div class="grid founder">
+        <div class="founder">
+            <figure class="proof-shot">
+                <img src="<?= asset($pr['flippa_image']) ?>" alt="Verified Flippa seller profile of <?= e($c['founder']['name']) ?>, <?= e($s['legal_name']) ?>, United States: <?= (int) $pr['flippa_transactions'] ?> transactions totalling <?= e($pr['flippa_value']) ?>, member since <?= e($pr['flippa_since']) ?>" width="780" height="284" loading="lazy" decoding="async">
+                <span class="verified">Verified on Flippa</span>
+                <figcaption>Screenshot of our public seller profile on Flippa.<?= kcp_show($pr['flippa_as_of']) ? ' Figures as of ' . kcp_val($pr['flippa_as_of'], 'as of date') . '.' : '' ?></figcaption>
+            </figure>
+            <div>
+                <p class="eyebrow">Meet the founder</p>
+                <h2>Learn from a Proven KDP Professional</h2>
 <?php if (kcp_show($c['founder']['photo'])): ?>
-            <div class="card"><?php if (kcp_has($c['founder']['photo'])): ?><img src="<?= asset($c['founder']['photo']) ?>" alt="<?= e($c['founder']['name']) ?>, <?= e($c['founder']['job_title']) ?> of <?= e($s['brand']) ?>" width="480" height="480" loading="lazy" decoding="async"><?php else: ?><?= kcp_val(null, 'founder photo (WebP, square)') ?><?php endif; ?></div>
+                <p><?php if (kcp_has($c['founder']['photo'])): ?><img src="<?= asset($c['founder']['photo']) ?>" alt="<?= e($c['founder']['name']) ?>, <?= e($c['founder']['job_title']) ?> of <?= e($s['brand']) ?>" width="480" height="480" loading="lazy" decoding="async"><?php else: ?><?= kcp_val(null, 'founder photo (WebP, square)') ?><?php endif; ?></p>
 <?php endif; ?>
-            <div class="card<?= kcp_show($c['founder']['photo']) ? ' span2' : '' ?>">
-                <h3><?= e($c['founder']['name']) ?>, <?= e($c['founder']['job_title']) ?> of <?= e($s['legal_name']) ?></h3>
-                <p><?= e($c['founder']['name']) ?> brings 5+ years of Amazon KDP and self-publishing experience, covering research, book creation, Amazon Ads and the sale of established KDP businesses. That track record is public and verified on Flippa, the marketplace for buying and selling online businesses.</p>
+                <p><?= e($c['founder']['name']) ?>, <?= e($c['founder']['job_title']) ?> of <?= e($s['legal_name']) ?>, brings 5+ years of Amazon KDP and self-publishing experience, covering research, book creation, Amazon Ads and the sale of established KDP businesses. That track record is public and verified on Flippa, the marketplace for buying and selling online businesses.</p>
 <?php if (kcp_show($c['founder']['quote'])): ?>
                 <p><i>“<?= kcp_val($c['founder']['quote'], 'one sentence from Adnan') ?>”</i> — <?= e($c['founder']['name']) ?></p>
 <?php endif; ?>
-<?php if ($c['founder']['same_as']): ?>
-                <p class="small">Verified profiles: <?php foreach ($c['founder']['same_as'] as $i => $u):
+                <ul class="stats">
+                    <li><div class="stat"><?= (int) $pr['flippa_transactions'] ?></div><p>Verified transactions</p></li>
+                    <li><div class="stat"><?= e($pr['flippa_value']) ?></div><p>Total transaction value</p></li>
+                    <li><div class="stat"><?= e($pr['flippa_feedback']) ?></div><p>Positive feedback</p></li>
+                    <li><div class="stat"><?= e($pr['flippa_since']) ?></div><p>Flippa member since</p></li>
+<?php if (kcp_show($pr['books_launched'])): ?>
+                    <li><div class="stat"><?= kcp_val($pr['books_launched'], 'N') ?></div><p>Books launched for clients</p></li>
+<?php endif; ?>
+                </ul>
+                <a class="btn" href="<?= e($pr['flippa_url']) ?>" rel="noopener" target="_blank">View Profile on Flippa</a>
+<?php if ($c['founder']['same_as'] && count($c['founder']['same_as']) > 1): ?>
+                <p class="small mt">Verified profiles: <?php foreach ($c['founder']['same_as'] as $i => $u):
                     $host = preg_replace('/^www\./', '', (string) parse_url($u, PHP_URL_HOST)); ?><?= $i ? ' · ' : '' ?><a href="<?= e($u) ?>" rel="noopener me" target="_blank"><?= e(ucfirst(strtok($host, '.'))) ?></a><?php endforeach; ?></p>
 <?php endif; ?>
             </div>
         </div>
-        <div class="grid mt">
-            <div class="card"><div class="stat"><?= (int) $pr['flippa_transactions'] ?></div><p>Verified transactions</p></div>
-            <div class="card"><div class="stat"><?= e($pr['flippa_value']) ?></div><p>Total transaction value</p></div>
-            <div class="card"><div class="stat"><?= e($pr['flippa_feedback']) ?></div><p>Positive feedback</p></div>
-            <div class="card"><div class="stat"><?= e($pr['flippa_since']) ?></div><p>Flippa member since</p></div>
-<?php if (kcp_show($pr['books_launched'])): ?>
-            <div class="card"><div class="stat"><?= kcp_val($pr['books_launched'], 'N') ?></div><p>Books launched for clients</p></div>
-<?php endif; ?>
-        </div>
-        <figure class="proof-shot">
-            <img src="<?= asset($pr['flippa_image']) ?>" alt="Verified Flippa seller profile of <?= e($c['founder']['name']) ?>, <?= e($s['legal_name']) ?>, United States: <?= (int) $pr['flippa_transactions'] ?> transactions totalling <?= e($pr['flippa_value']) ?>, member since <?= e($pr['flippa_since']) ?>" width="780" height="284" loading="lazy" decoding="async">
-            <figcaption class="small">Screenshot of our public seller profile on Flippa.<?= kcp_show($pr['flippa_as_of']) ? ' Figures as of ' . kcp_val($pr['flippa_as_of'], 'as of date') . '.' : '' ?> <a href="<?= e($pr['flippa_url']) ?>" rel="noopener" target="_blank">View profile on Flippa</a></figcaption>
-        </figure>
     </section>
 
     <!-- 7. WHAT IS KDP COACHING -->
@@ -172,10 +177,10 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
     <section id="paths" class="band"><div class="wrap">
         <h2>Who the Program Is For: Which One Are You?</h2>
         <div class="grid">
-            <div class="card"><h3>“I have a book idea”</h3><p>You want your first book on Amazon without the beginner mistakes. We build it with you and you learn every step, so book two is yours alone.</p><a href="#programs">See the programs →</a></div>
-            <div class="card"><h3>“I want a side business”</h3><p>You want income from books, but first you want honest numbers on costs, royalties and how long sales take.</p><a href="#kdp-numbers">See the real KDP numbers →</a></div>
-            <div class="card"><h3>“I'm an investor”</h3><p>You want to own a portfolio of books, or you are thinking of buying an existing KDP account. We have done both sides.</p><a href="#investors">Buy or build? →</a></div>
-            <div class="card"><h3>“My book is live but not selling”</h3><p>Usually the problem is the listing, the categories or the ads. You learn to fix them with our Ads team on your own campaigns.</p><a href="#amazon-ads">Amazon Ads, done with you →</a></div>
+            <div class="card outline"><h3>“I have a book idea”</h3><p>You want your first book on Amazon without the beginner mistakes. We build it with you and you learn every step, so book two is yours alone.</p><a href="#programs">See the programs →</a></div>
+            <div class="card outline"><h3>“I want a side business”</h3><p>You want income from books, but first you want honest numbers on costs, royalties and how long sales take.</p><a href="#kdp-numbers">See the real KDP numbers →</a></div>
+            <div class="card outline"><h3>“I'm an investor”</h3><p>You want to own a portfolio of books, or you are thinking of buying an existing KDP account. We have done both sides.</p><a href="#investors">Buy or build? →</a></div>
+            <div class="card outline"><h3>“My book is live but not selling”</h3><p>Usually the problem is the listing, the categories or the ads. You learn to fix them with our Ads team on your own campaigns.</p><a href="#amazon-ads">Amazon Ads, done with you →</a></div>
         </div>
     </div></section>
 
@@ -207,19 +212,23 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
     </div></section>
 
     <!-- 11. EVERY BIG QUESTION (client copy, unchanged) -->
-    <section id="big-questions" class="band"><div class="wrap">
+    <section id="big-questions" class="band dark"><div class="wrap">
         <?= kcp_note('Every Big Question, Answered with Data', 'Client copy, kept word for word.') ?>
-        <p class="eyebrow">All in one program</p>
-        <h2>Every Big Question, Answered with Data</h2>
-        <p class="lead">You won't just get a book. You'll understand the reasoning behind every decision, so you can repeat it on your own.</p>
-        <div class="grid">
-            <div class="card"><p class="num">01</p><h3>Why this niche?</h3><p>We show you the data behind the pick: buyer demand, competition levels, what top sellers charge, and whether there's real room for a new book.</p><p class="small"><b>You get:</b> a niche &amp; keyword research report</p></div>
-            <div class="card"><p class="num">02</p><h3>Why this type of book?</h3><p>Learn why a format fits the niche: eBook or paperback, book type, length and price point, all matched to what buyers in that market actually purchase.</p><p class="small"><b>You get:</b> a book blueprint for your title</p></div>
-            <div class="card"><p class="num">03</p><h3>What is the return?</h3><p>See the real math: list price, KDP royalty rate (35% or 70% for eBooks), printing costs, ad spend and your break-even point, before you invest a single ad dollar.</p><p class="small"><b>You get:</b> a royalty &amp; break-even breakdown</p></div>
-            <div class="card"><p class="num">04</p><h3>The science of a successful launch</h3><p>How the pieces work together on launch day: a keyword-optimized listing, strong cover and A+ Content, smart pricing, and an ad campaign structure built to gain early momentum.</p><p class="small"><b>You get:</b> a step-by-step launch plan</p></div>
+        <div class="center">
+            <p class="eyebrow">All in one program</p>
+            <h2>Every Big Question, Answered with Data</h2>
+            <p class="lead" style="margin-inline:auto">You won't just get a book. You'll understand the reasoning behind every decision, so you can repeat it on your own.</p>
         </div>
-        <p class="small mt">Returns depend on your niche, pricing, ad spend and market conditions. We share realistic projections, not guaranteed income.</p>
-        <div class="row"><a class="btn primary" href="#contact">Get All the Answers</a></div>
+        <div class="grid mt" style="--kcp-min:480px">
+            <div class="card"><div class="qhead"><span class="num">01</span><h3>Why this niche?</h3></div><p>We show you the data behind the pick: buyer demand, competition levels, what top sellers charge, and whether there's real room for a new book.</p><p class="got"><b>You get:</b> a niche &amp; keyword research report</p></div>
+            <div class="card"><div class="qhead"><span class="num">02</span><h3>Why this type of book?</h3></div><p>Learn why a format fits the niche: eBook or paperback, book type, length and price point, all matched to what buyers in that market actually purchase.</p><p class="got"><b>You get:</b> a book blueprint for your title</p></div>
+            <div class="card"><div class="qhead"><span class="num">03</span><h3>What is the return?</h3></div><p>See the real math: list price, KDP royalty rate (35% or 70% for eBooks), printing costs, ad spend and your break-even point, before you invest a single ad dollar.</p><p class="got"><b>You get:</b> a royalty &amp; break-even breakdown</p></div>
+            <div class="card gold"><div class="qhead"><span class="num">04</span><h3>The science of a successful launch</h3></div><p>How the pieces work together on launch day: a keyword-optimized listing, strong cover and A+ Content, smart pricing, and an ad campaign structure built to gain early momentum.</p><p class="got"><b>You get:</b> a step-by-step launch plan</p></div>
+        </div>
+        <div class="row" style="justify-content:space-between;align-items:center">
+            <p class="small" style="max-width:640px;margin:0">Returns depend on your niche, pricing, ad spend and market conditions. We share realistic projections, not guaranteed income.</p>
+            <a class="btn gold" href="#contact">Get All the Answers</a>
+        </div>
     </div></section>
 
     <!-- 12. PROGRAMS &amp; PRICES -->
@@ -227,16 +236,21 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
         <?= kcp_note('Programs &amp; prices', 'Rendered from kcp-config.php → programs. The same array builds the Offer schema.') ?>
         <h2>KDP Coaching Programs &amp; Prices</h2>
         <p class="lead">Three programs, one method: we launch your books and teach you the process. All prices are one-time, in US dollars, and every program is delivered in <?= $days ?> days.</p>
-        <div class="grid">
+        <div class="programs">
 <?php foreach ($progs as $x): $perBook = (int) round($x['price'] / $x['books']); ?>
-            <div class="card<?= $x['featured'] ? ' dark' : '' ?>">
-                <p class="small<?= $x['featured'] ? ' gold-text' : '' ?>"><b><?= e($x['label']) ?></b></p>
-                <h3><?= e($x['title']) ?></h3>
-                <div class="price"><?= e(kcp_money($x['price'])) ?></div>
-                <p class="small">one-time · <?= $days ?> days<?= $x['ads_days'] ? ' + ' . (int) $x['ads_days'] . ' days ads' : '' ?><?= $x['books'] > 1 ? ' · about ' . e(kcp_money($perBook)) . ' per book' : '' ?></p>
+            <div class="card<?= $x['featured'] ? ' dark featured' : '' ?>">
+<?php if ($x['featured']): ?>
+                <span class="ribbon">Recommended</span>
+<?php endif; ?>
+                <div>
+                    <span class="tier"><?= e($x['label']) ?></span>
+                    <h3><?= e($x['title']) ?></h3>
+                </div>
+                <p><span class="price"><?= e(kcp_money($x['price'])) ?></span> <span class="small">one-time</span></p>
+                <p class="best-for"><b>Best for:</b> <?= e($x['best_for']) ?></p>
                 <ul class="check"><?php foreach ($x['items'] as $it): ?><li><?= e($it) ?></li><?php endforeach; ?></ul>
-                <p class="small">Best for: <?= e($x['best_for']) ?></p>
-                <a class="btn<?= $x['featured'] ? ' gold' : '' ?>" href="<?= url('/kdp-coaching-program') ?>?program=<?= e($x['key']) ?>#contact" data-program="<?= e($x['key']) ?>">Get Started</a>
+                <p class="foot"><?= $days ?> days from payment to delivery<?= $x['ads_days'] ? ' · ' . (int) $x['ads_days'] . ' days of ads management' : '' ?><?= $x['books'] > 1 ? ' · about ' . e(kcp_money($perBook)) . ' per book' : '' ?></p>
+                <a class="btn<?= $x['featured'] ? ' primary' : '' ?>" href="<?= url('/kdp-coaching-program') ?>?program=<?= e($x['key']) ?>#contact" data-program="<?= e($x['key']) ?>">Get Started</a>
             </div>
 <?php endforeach; ?>
         </div>
@@ -381,10 +395,12 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
     </div></section>
 
     <!-- 21. CLOSING CTA -->
-    <section id="closing" class="wrap center">
-        <h2>Let's Launch Your Publishing Journey the Right Way</h2>
-        <p class="lead">Get your books on Amazon and the skills to keep publishing on your own.</p>
-        <div class="row center"><a class="btn primary" href="#contact">Submit a Service Request</a><a class="btn" href="<?= url($L['book_call']) ?>">Book a FREE call</a></div>
+    <section id="closing" class="wrap">
+        <div class="closing">
+            <h2>Let's Launch Your Publishing Journey the Right Way</h2>
+            <p class="lead">Get your books on Amazon and the skills to keep publishing on your own.</p>
+            <div class="row"><a class="btn" href="#contact">Submit a Service Request</a><a class="btn primary" href="<?= url($L['book_call']) ?>">Book a FREE call</a></div>
+        </div>
     </section>
 
     <!-- 22. CONTACT FORM (posts to /api/contact, same as every form on the site) -->
@@ -434,8 +450,9 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
         <p class="small">Results vary and no income is guaranteed. Amazon, Kindle, KDP and Kindle Direct Publishing are trademarks of Amazon.com, Inc. or its affiliates. <?= e($s['brand']) ?> is an independent company and is not affiliated with or endorsed by Amazon.</p>
     </section>
 
-    <a class="wa-float" href="https://wa.me/<?= e($s['whatsapp']) ?>?text=<?= rawurlencode('Hi, I have a question about the Action Learning Program.') ?>" rel="noopener" target="_blank">Chat on WhatsApp</a>
-    <div class="sticky-cta"><a href="#contact">Book a Free Strategy Call</a></div>
+    <!-- No floating WhatsApp button here: includes/toasters.php already puts one on every
+         page, stacked under the back-to-top control. A second one landed on top of it. -->
+    <div class="sticky-cta"><a class="btn gold" href="#contact">Book a Free Strategy Call</a></div>
 </div>
 <script>
 /* Progressive enhancement only. Without JavaScript the videos still link to YouTube and the
