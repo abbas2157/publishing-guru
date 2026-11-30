@@ -10,7 +10,7 @@
  *  og_image    social share image (defaults to DEFAULT_OG_IMAGE)
  *  wrapper     classes on the page wrapper div
  *  track       Facebook Pixel ViewContent payload fired on page load
- *  schema      JSON-LD block(s) rendered in <head><meta charset="utf-8">
+ *  schema      JSON-LD block(s) rendered in <head>
  */
 
 $organizationSchema = [

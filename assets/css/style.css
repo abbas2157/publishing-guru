@@ -689,6 +689,9 @@ form[data-contact-form] [aria-invalid=true]:focus{box-shadow:0 0 0 3px hsl(var(-
 
 /* --- contact form ------------------------------------------------------- */
 .kcp .kcp-form{display:flex;flex-direction:column;gap:18px;border-radius:24px;padding:36px}
+/* .kcp a sets a dark link colour, which hid the label on the dark confirmation button. */
+.kcp a.form-success-primary{color:hsl(var(--primary-foreground))}
+.kcp a.form-success-primary:hover{color:hsl(var(--primary-foreground))}
 .kcp .kcp-form label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
 .kcp .kcp-form input,.kcp .kcp-form select,.kcp .kcp-form textarea,
 .kcp .kcp-form button[role=combobox]{width:100%;min-height:48px;padding:12px 14px;
@@ -996,3 +999,12 @@ body:has(.kcp) header{background:rgba(242,238,233,.96)!important}
 .kcp #paths .card p{margin-bottom:18px}
 .kcp #paths .card a{white-space:nowrap;font-size:13.5px;padding:10px 16px}
 .kcp #amazon-ads p.mt a,.kcp #investors>p>a,.kcp #kdp-numbers>p>a{margin:10px 8px 0 0}
+
+/* Utilities used by pages/kdp-coaching-thank-you.php that the compiled Tailwind build
+   does not contain (the thank-you page was added by hand, not through the build). */
+.text-background{color:hsl(var(--background))}
+.border-foreground{border-color:hsl(var(--foreground))}
+
+/* app.js hides the form with [hidden] after a successful send. This has to come last and
+   win outright: .kcp .hero-form .kcp-form sets display:grid, and .kcp .card sets its own. */
+.kcp [hidden]{display:none !important}

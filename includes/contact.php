@@ -4,6 +4,9 @@
  * Called by the contact forms in app.js. Responds with JSON.
  */
 
+// Which form the message came from; anything else is stored as 'contact'. Labelled in /admin by source_label().
+const CONTACT_SOURCES = ['home', 'contact', 'kdp-coaching', 'review-management'];
+
 const CONTACT_RATE_LIMIT = 5;        // submissions per IP ...
 const CONTACT_RATE_WINDOW = 600;     // ... per this many seconds
 
@@ -99,7 +102,7 @@ function contact_handle(): void
             . implode(', ', array_keys($attribution)) . ', created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '
             . implode(', ', array_fill(0, count($attribution), '?')) . ', ?)',
         [
-            $field('source', 20) === 'home' ? 'home' : 'contact',
+            in_array($field('source', 20), CONTACT_SOURCES, true) ? $field('source', 20) : 'contact',
             $field('service', 100),
             $name,
             $email,

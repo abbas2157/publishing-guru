@@ -550,13 +550,18 @@
                 if (described.length) el.setAttribute('aria-describedby', described.join(' '));
                 else el.removeAttribute('aria-describedby');
             };
+            /** The rule for one field, including the two this page changes: consent and the optional message. */
+            var errorFor = function (name) {
+                if (name === 'consent') return fields.consent.checked ? '' : 'Please agree to be contacted about your request.';
+                // KDP Coaching Program form: the message is optional (a non-empty one still needs 10+ characters).
+                if (kind === 'kdp-coaching' && name === 'message' && !String(valueOf(name)).trim()) return '';
+                return contactFieldError(name, valueOf(name));
+            };
             /** Check every field; returns the top-most invalid one on the page (to focus), or null. */
             var validate = function () {
                 var invalid = [];
                 Object.keys(fields).forEach(function (name) {
-                    var msg = name === 'consent' ? (fields.consent.checked ? '' : 'Please agree to be contacted about your request.') : contactFieldError(name, valueOf(name));
-                    // KDP Coaching Program form: the message is optional (a non-empty one still needs 10+ characters).
-                    if (kind === 'kdp-coaching' && name === 'message' && !String(valueOf(name)).trim()) msg = '';
+                    var msg = errorFor(name);
                     setError(name, msg);
                     if (msg) invalid.push(fields[name]);
                 });
@@ -567,10 +572,15 @@
 
             // After the first attempt, re-check each field as it's edited (errors clear as soon as they're fixed).
             ['name', 'email', 'phone', 'message'].forEach(function (name) {
-                var recheck = function () { if (attempted || fields[name].hasAttribute('aria-invalid')) setError(name, contactFieldError(name, valueOf(name))); };
+                var recheck = function () { if (attempted || fields[name].hasAttribute('aria-invalid')) setError(name, errorFor(name)); };
                 fields[name].addEventListener('input', recheck);
                 fields[name].addEventListener('blur', recheck);
             });
+            if (fields.consent) {
+                fields.consent.addEventListener('change', function () {
+                    if (attempted || fields.consent.hasAttribute('aria-invalid')) setError('consent', errorFor('consent'));
+                });
+            }
             if (fields.service) {
                 new MutationObserver(function () { if (attempted) setError('service', contactFieldError('service', valueOf('service'))); })
                     .observe(trigger, { childList: true, subtree: true, characterData: true });
@@ -655,9 +665,13 @@
                     track('Lead', lead);
                     showSuccess(data);
                     // KDP Coaching Program: go to the thank-you page (GA4 generate_lead) once the Pixel event has had time to send.
-                    if (kind === 'kdp-coaching') { setTimeout(function () { window.location.href = APP.basePath + '/kdp-coaching-program/thank-you?program=' + encodeURIComponent(service || ''); }, 800); }
+                    if (kind === 'kdp-coaching') {
+                        setTimeout(function () { window.location.href = APP.basePath + '/kdp-coaching-program/thank-you?program=' + encodeURIComponent(service || ''); }, 800);
+                        return; // the form is hidden and we are navigating away: leave the fields as they are
+                    }
                     ['name', 'email', 'phone', 'message'].forEach(function (n) { fields[n].value = ''; });
                     if (select) select.setValue('');
+                    if (fields.consent) fields.consent.checked = false;
                     attempted = false;
                     clearErrors();
                 }, function (err) {

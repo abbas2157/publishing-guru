@@ -67,7 +67,7 @@ function csrf_field(): string
 
 /**
  * All stored queries, newest first. Each query:
- * id, created_at (ISO 8601), source (contact|home), service, name, email, phone, message, status (new|read|replied), plus the attribution columns (DB_QUERY_ATTRIBUTION_COLUMNS)
+ * id, created_at (ISO 8601), source (one of CONTACT_SOURCES in includes/contact.php), service, name, email, phone, message, status (new|read|replied), plus the attribution columns (DB_QUERY_ATTRIBUTION_COLUMNS)
  */
 function admin_queries(): array
 {
@@ -110,7 +110,13 @@ function status_badge(?string $status): string
 
 function source_label(?string $source): string
 {
-    return $source === 'home' ? 'Homepage form' : 'Contact page';
+    // Keys match CONTACT_SOURCES in includes/contact.php (the data-contact-form value on each form).
+    return [
+        'home' => 'Homepage form',
+        'contact' => 'Contact page',
+        'kdp-coaching' => 'KDP Coaching Program',
+        'review-management' => 'Review Management',
+    ][$source] ?? 'Contact page';
 }
 
 /** "Just now", "5 min ago", "3 days ago", or a date for anything older than a week. */

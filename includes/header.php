@@ -1,4 +1,4 @@
-<header class="md:fixed top-0 left-0 right-0 w-full py-2 md:py-4 bg-background/95 md:bg-transparent backdrop-blur-md z-50"><meta charset="utf-8">
+<header class="md:fixed top-0 left-0 right-0 w-full py-2 md:py-4 bg-background/95 md:bg-transparent backdrop-blur-md z-50">
     <style>
         nav ul li {
           margin: 0 !important;
