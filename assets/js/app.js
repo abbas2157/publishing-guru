@@ -521,6 +521,8 @@
             form.noValidate = true;
             var fields = { name: field('name'), email: field('email'), phone: field('phone'), message: field('message') };
             if (kind === 'contact' && select) fields.service = trigger;
+            // KDP Coaching Program form: contact-consent checkbox is required there.
+            if (kind === 'kdp-coaching' && field('consent')) fields.consent = field('consent');
             var valueOf = function (name) { return name === 'service' ? select.value() : fields[name].value; };
 
             /** Show (or clear, with msg '') the error under a field and mark it invalid for screen readers. */
@@ -552,7 +554,9 @@
             var validate = function () {
                 var invalid = [];
                 Object.keys(fields).forEach(function (name) {
-                    var msg = contactFieldError(name, valueOf(name));
+                    var msg = name === 'consent' ? (fields.consent.checked ? '' : 'Please agree to be contacted about your request.') : contactFieldError(name, valueOf(name));
+                    // KDP Coaching Program form: the message is optional (a non-empty one still needs 10+ characters).
+                    if (kind === 'kdp-coaching' && name === 'message' && !String(valueOf(name)).trim()) msg = '';
                     setError(name, msg);
                     if (msg) invalid.push(fields[name]);
                 });
@@ -650,6 +654,8 @@
                 }).then(function () {
                     track('Lead', lead);
                     showSuccess(data);
+                    // KDP Coaching Program: go to the thank-you page (GA4 generate_lead) once the Pixel event has had time to send.
+                    if (kind === 'kdp-coaching') { setTimeout(function () { window.location.href = APP.basePath + '/kdp-coaching-program/thank-you?program=' + encodeURIComponent(service || ''); }, 800); }
                     ['name', 'email', 'phone', 'message'].forEach(function (n) { fields[n].value = ''; });
                     if (select) select.setValue('');
                     attempted = false;

@@ -10,7 +10,7 @@
  *  og_image    social share image (defaults to DEFAULT_OG_IMAGE)
  *  wrapper     classes on the page wrapper div
  *  track       Facebook Pixel ViewContent payload fired on page load
- *  schema      JSON-LD block(s) rendered in <head>
+ *  schema      JSON-LD block(s) rendered in <head><meta charset="utf-8">
  */
 
 $organizationSchema = [
@@ -245,6 +245,15 @@ return [
             'schema' => ['kdp-coaching-schema' => kcp_schema()],
         ];
     })(),
+    // Shown after the KDP Coaching Program form is sent. Not indexed, not in the sitemap; fires the GA4 generate_lead event.
+    '/kdp-coaching-program/thank-you' => [
+        'view' => 'kdp-coaching-thank-you',
+        'name' => 'Thank You',
+        'title' => 'Thank You | Publishing Guru',
+        'description' => 'Your KDP Coaching Program request has been received.',
+        'robots' => 'noindex, follow',
+        'sitemap' => false,
+    ],
     '/kdp-flipping-web' => [
         'view' => 'kdp-flipping-web',
         'name' => 'Sell Your KDP Business',

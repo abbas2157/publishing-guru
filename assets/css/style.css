@@ -716,8 +716,10 @@ form[data-contact-form] [aria-invalid=true]:focus{box-shadow:0 0 0 3px hsl(var(-
 .kcp .bp b{display:block}
 
 /* --- floating UI -------------------------------------------------------- */
-/* The WhatsApp float is site-wide (includes/toasters.php), so this page adds none.
-   Only the mobile sticky bar below belongs to the page. */
+.kcp .wa-float{position:fixed;right:24px;bottom:24px;z-index:50;display:inline-flex;align-items:center;
+  gap:8px;min-height:52px;padding:0 20px;border-radius:30px;background:#25d366;color:#fff;
+  font-weight:600;text-decoration:none;box-shadow:0 8px 22px rgba(34,34,34,.25)}
+.kcp .wa-float:hover{color:#fff}
 .kcp .sticky-cta{display:none}
 
 /* --- responsive --------------------------------------------------------- */
@@ -737,12 +739,260 @@ form[data-contact-form] [aria-invalid=true]:focus{box-shadow:0 0 0 3px hsl(var(-
   .kcp .kcp-form{padding:24px}
   .kcp .btn{width:100%}
   .kcp .row .btn{flex:1 1 100%}
-  /* The sticky bar sits over the end of the page, so leave room for it. */
+  /* Keep the mobile bar clear of the WhatsApp button. */
   .kcp{padding-bottom:70px}
   .kcp .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:49;gap:10px;
     padding:10px 14px;background:var(--kcp-ink)}
   .kcp .sticky-cta .btn{min-height:44px;flex:1 1 0;padding:0 12px;font-size:14px}
-  /* Lift the site-wide floating actions clear of that bar. :has() keeps this to
-     this page, since .floating-actions lives in the layout, outside .kcp. */
-  body:has(.kcp) .floating-actions{bottom:82px}
+  .kcp .wa-float{bottom:84px;right:12px;min-height:44px;padding:0 14px;font-size:14px}
 }
+
+/* KCP hero form + tighter spacing (2026-11-26): the request form sits in the hero, and section
+   padding is reduced on every screen size. Top padding matches the fixed header's height. */
+.kcp #contact{scroll-margin-top:130px}
+.kcp .wrap{padding-top:56px;padding-bottom:56px}
+.kcp .wrap.pt0{padding-top:0}
+.kcp .hero.wrap{padding-top:16px;padding-bottom:48px}
+.kcp .hero{gap:40px;align-items:start}
+.kcp .hero h1{margin-bottom:14px;font-size:clamp(34px,4vw,52px)}
+.kcp .hero .row{margin:18px 0}
+.kcp .hero-form{display:flex;flex-direction:column;gap:6px;width:100%}
+.kcp .hero-form-title{font-family:"Playfair Display",Georgia,serif;font-size:26px;font-weight:700;line-height:1.2;margin:0;color:var(--kcp-ink)}
+.kcp .hero-form>.small{margin:0 0 10px}
+.kcp .hero-form .kcp-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:24px}
+.kcp .hero-form .kcp-form>*{grid-column:1/-1;margin-top:0!important}
+.kcp .hero-form .kcp-form>div.space-y-2:nth-of-type(-n+4){grid-column:auto}
+.kcp .hero-form .kcp-form textarea{min-height:96px;height:96px}
+.kcp .kcp-form input[name=website]{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
+@media (min-width:768px){.kcp{padding-top:96px}}
+@media (min-width:1280px){.kcp{padding-top:124px}}
+@media (max-width:700px){
+  .kcp .wrap{padding:36px 16px}
+  .kcp .wrap.pt0{padding-top:0}
+  .kcp .hero.wrap{padding-top:12px;padding-bottom:32px}
+  .kcp .hero{gap:24px}
+  .kcp .hero-form-title{font-size:22px}
+  .kcp .hero-form .kcp-form{grid-template-columns:1fr;padding:18px}
+  .kcp .hero-form .kcp-form>div.space-y-2:nth-of-type(-n+4){grid-column:1/-1}
+}
+
+/* KCP hero glass form (2026-11-26): soft blurred colour behind a frosted form card; one-line program picker. */
+.kcp #hero{position:relative;overflow:hidden}
+.kcp #hero::before{content:"";position:absolute;z-index:0;pointer-events:none;right:0;top:4%;width:50%;height:88%;
+  background:radial-gradient(circle at 30% 25%,rgba(239,199,57,.55),transparent 58%),radial-gradient(circle at 75% 75%,rgba(185,173,160,.75),transparent 58%),radial-gradient(circle at 80% 15%,rgba(34,34,34,.18),transparent 50%);
+  filter:blur(36px)}
+.kcp #hero>*{position:relative;z-index:1}
+.kcp .hero-form{padding:28px;border-radius:28px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px -24px rgba(34,34,34,.35)}
+.kcp .hero-form .kcp-form{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+.kcp .hero-form .kcp-form>*{min-width:0}
+.kcp .hero-form input,.kcp .hero-form textarea,.kcp .hero-form button[role=combobox]{background:rgba(255,255,255,.88)}
+.kcp .hero-form button[role=combobox]{min-width:0;width:100%;white-space:nowrap;min-height:52px}
+.kcp .hero-form button[role=combobox]>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.kcp .hero-form .btn.primary{width:100%}
+.kcp .hero-form .kcp-form>div.space-y-2{display:flex;flex-direction:column;gap:6px}
+.kcp .hero-form .kcp-form>div.space-y-2>*{margin-top:0!important;margin-bottom:0!important}
+@media (max-width:700px){
+  .kcp #hero::before{top:auto;bottom:0;width:100%;height:60%}
+  .kcp .hero-form{padding:20px;border-radius:22px}
+  .kcp .hero-form .kcp-form{padding:0}
+}
+
+/* ======================================================================
+   KCP visual refresh (2026-11-26): section rhythm, eyebrows + gold rule
+   under headings, lifted cards, tiles for "At a Glance", two-column
+   "What Is KDP Coaching", card grids for lists, richer tables and FAQ.
+   ====================================================================== */
+/* full-bleed white sections (the section box stays 1240px wide) */
+.kcp #at-a-glance,.kcp #founder,.kcp #included,.kcp #compare-programs,.kcp #kdp-numbers,.kcp #closing,.kcp #faq{
+  background:var(--kcp-white);box-shadow:0 0 0 100vmax var(--kcp-white);clip-path:inset(0 -100vmax)}
+
+/* headings: small eyebrow above, gold rule below */
+.kcp section[id]>h2,.kcp section[id]>.wrap>h2,.kcp section[id] .center>h2,.kcp .closing>h2{position:relative;margin-bottom:18px}
+.kcp section[id]>h2::after,.kcp section[id]>.wrap>h2::after,.kcp section[id] .center>h2::after,.kcp .closing>h2::after{
+  content:none}
+.kcp section[id] .center>h2::after,.kcp .closing>h2::after,.kcp #talk-to-us .wrap>h2::after{left:50%;transform:translateX(-50%)}
+.kcp section[id]>h2::before,.kcp section[id]>.wrap>h2::before{display:block;font-family:"Open Sans",system-ui,sans-serif;font-size:12px;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9a7a12;margin-bottom:10px}
+.kcp .band.dark section[id]>.wrap>h2::before,.kcp section.band.dark>.wrap>h2::before{color:var(--kcp-gold)}
+.kcp #at-a-glance>h2::before{content:"Quick facts"}
+.kcp #what-is-kdp-coaching>h2::before{content:"The basics"}
+.kcp #paths .wrap>h2::before{content:"Find your path"}
+.kcp #included>h2::before{content:"What you get"}
+.kcp #amazon-ads .wrap>h2::before{content:"Special focus"}
+.kcp #programs .wrap>h2::before{content:"Pricing"}
+.kcp #compare-programs>h2::before{content:"Side by side"}
+.kcp #cost>h2::before{content:"Market prices"}
+.kcp #how-it-works .wrap>h2::before{content:"The process"}
+.kcp #kdp-numbers>h2::before{content:"2026 facts"}
+.kcp #investors>h2::before{content:"For investors"}
+.kcp #fit .wrap>h2::before{content:"Honest fit check"}
+.kcp #free .wrap>h2::before{content:"Free resources"}
+.kcp #talk-to-us .wrap>h2::before{content:"Let's talk"}
+.kcp #faq>h2::before{content:"FAQ"}
+
+/* cards: soft lift */
+.kcp .card{border-radius:20px;box-shadow:0 14px 34px -24px rgba(34,34,34,.4);transition:transform .25s ease,box-shadow .25s ease}
+.kcp .card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(34,34,34,.5)}
+.kcp .hero-form .card,.kcp .hero-form .card:hover{transform:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.kcp .card,.kcp .card:hover{transition:none;transform:none}}
+
+/* At a Glance: dark key-numbers panel + clean spec sheet */
+.kcp #at-a-glance .glance{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);gap:28px;align-items:start}
+.kcp #at-a-glance .glance-panel{background:var(--kcp-ink);color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:22px;
+  background-image:radial-gradient(circle at 100% 0%,rgba(239,199,57,.22),transparent 45%),radial-gradient(circle at 0% 100%,rgba(185,173,160,.18),transparent 50%)}
+.kcp #at-a-glance .glance-kicker{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--kcp-gold)}
+.kcp #at-a-glance .glance-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
+.kcp #at-a-glance .glance-stats>div{background:#2a2928;padding:20px 18px;display:flex;flex-direction:column;gap:6px}
+.kcp #at-a-glance .glance-num{font-family:"Playfair Display",Georgia,serif;font-size:32px;font-weight:700;line-height:1;color:#fff}
+.kcp #at-a-glance .glance-label{font-size:13px;color:#b9ada0;line-height:1.4}
+.kcp #at-a-glance .glance-note{margin:0;color:#d9d0c5;font-size:15px}
+.kcp #at-a-glance .glance-panel .btn{align-self:flex-start}
+@media (min-width:961px){.kcp #at-a-glance .glance-panel{position:sticky;top:140px}}
+.kcp #at-a-glance .facts{display:block;margin:0;background:var(--kcp-white);border:1px solid var(--kcp-line)!important;border-radius:24px;padding:6px 32px;
+  box-shadow:0 24px 50px -34px rgba(34,34,34,.45)}
+.kcp #at-a-glance .facts>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:baseline;padding:15px 0;
+  border:0!important;border-bottom:1px solid var(--kcp-line)!important;background:transparent!important;border-radius:0}
+.kcp #at-a-glance .facts>div:last-child{border-bottom:0!important}
+.kcp #at-a-glance .facts dt{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--kcp-muted)}
+.kcp #at-a-glance .facts dd{margin:0;font-size:15.5px;font-weight:500;line-height:1.55;color:var(--kcp-ink)}
+@media (max-width:960px){.kcp #at-a-glance .glance{grid-template-columns:1fr}.kcp #at-a-glance .glance-panel{position:static}}
+@media (max-width:560px){
+  .kcp #at-a-glance .glance-panel{padding:22px}
+  .kcp #at-a-glance .glance-num{font-size:26px}
+  .kcp #at-a-glance .facts{padding:4px 18px}
+  .kcp #at-a-glance .facts>div{grid-template-columns:1fr;gap:4px;padding:13px 0}
+}
+
+/* What Is KDP Coaching: text left, the three types as cards right */
+.kcp #what-is-kdp-coaching{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:start}
+.kcp #what-is-kdp-coaching>*{grid-column:1}
+.kcp #what-is-kdp-coaching>ul{grid-column:2;grid-row:1/span 6;list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:kt}
+.kcp #what-is-kdp-coaching>ul>li{position:relative;counter-increment:kt;background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:18px;
+  padding:20px 22px 20px 74px;line-height:1.55;box-shadow:0 14px 34px -24px rgba(34,34,34,.4);transition:transform .25s ease}
+.kcp #what-is-kdp-coaching>ul>li:hover{transform:translateY(-3px)}
+.kcp #what-is-kdp-coaching>ul>li::before{content:counter(kt);position:absolute;left:22px;top:20px;width:36px;height:36px;border-radius:50%;
+  background:var(--kcp-tint);border:1px solid var(--kcp-gold);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--kcp-ink)}
+.kcp #what-is-kdp-coaching>ul>li>b:first-child{display:block;font-size:17px;margin-bottom:2px}
+.kcp #what-is-kdp-coaching>ul>li:last-child{background:var(--kcp-ink);color:var(--kcp-ondark,#d9d0c5);border-color:var(--kcp-ink)}
+.kcp #what-is-kdp-coaching>ul>li:last-child>b:first-child{color:var(--kcp-gold)}
+.kcp #what-is-kdp-coaching>ul>li:last-child::before{background:var(--kcp-gold);border-color:var(--kcp-gold)}
+.kcp #what-is-kdp-coaching>ul>li:last-child::after{content:"This program";position:absolute;top:-11px;right:18px;background:var(--kcp-gold);color:var(--kcp-ink);
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.kcp #what-is-kdp-coaching>h3{margin-top:10px}
+.kcp #what-is-kdp-coaching>p:last-child{background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:18px;padding:16px 20px;
+  box-shadow:0 14px 34px -26px rgba(34,34,34,.4)}
+@media (max-width:900px){
+  .kcp #what-is-kdp-coaching{grid-template-columns:1fr}
+  .kcp #what-is-kdp-coaching>ul{grid-column:1;grid-row:auto;margin:8px 0 18px}
+}
+
+/* numbered card grids: paths, Amazon Ads */
+.kcp #paths .grid,.kcp #amazon-ads .grid{counter-reset:kn}
+.kcp #paths .card,.kcp #amazon-ads .card{position:relative;background:var(--kcp-white);padding-top:68px}
+.kcp #paths .card::before,.kcp #amazon-ads .card::before{counter-increment:kn;content:counter(kn,decimal-leading-zero);position:absolute;top:20px;left:24px;
+  font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:700;color:var(--kcp-gold);line-height:1}
+.kcp #paths .card a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--kcp-gold);padding-bottom:2px}
+
+
+/* programs: lift the recommended plan */
+@media (min-width:901px){.kcp .programs>.card.dark{transform:translateY(-12px)}.kcp .programs>.card.dark:hover{transform:translateY(-16px)}}
+
+/* tables */
+.kcp .table-scroll{border-radius:18px;border:1px solid var(--kcp-line);box-shadow:0 16px 36px -26px rgba(34,34,34,.45);background:var(--kcp-white)}
+.kcp .table-scroll table{border:0}
+.kcp .table-scroll thead th{background:var(--kcp-ink);color:#fff;font-weight:600;border-color:var(--kcp-ink)}
+.kcp .table-scroll tbody tr:nth-child(even)>*{background:#faf7f2}
+.kcp .table-scroll tbody tr:hover>*{background:#fdf3e4}
+.kcp .table-scroll tbody th{font-weight:600}
+.kcp .table-scroll tr.us>*{background:#fff4cc!important;font-weight:700}
+
+/* KDP numbers: fact cards */
+.kcp #kdp-numbers{max-width:1240px}
+.kcp #kdp-numbers>ul{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kcp #kdp-numbers>ul>li{background:var(--kcp-bg);border:1px solid var(--kcp-line);border-radius:18px;padding:18px 20px;line-height:1.55}
+.kcp #kdp-numbers>ul>li>b:first-child{display:block;font-size:16px;margin-bottom:4px}
+.kcp #kdp-numbers>ul>li:nth-child(5){grid-column:1/-1}
+.kcp #kdp-numbers .note{background:var(--kcp-ink);color:#e9e2d8;border:0;border-radius:16px;padding:20px 22px}
+.kcp #kdp-numbers .note b{color:var(--kcp-gold)}
+@media (max-width:700px){.kcp #kdp-numbers>ul{grid-template-columns:1fr}}
+
+/* investors: checklist as numbered cards */
+.kcp #investors>ol{list-style:none;padding:0;margin:16px 0 20px;counter-reset:inv;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.kcp #investors>ol>li{position:relative;counter-increment:inv;background:var(--kcp-white);border:1px solid var(--kcp-line);border-radius:16px;padding:58px 18px 18px;
+  line-height:1.55;box-shadow:0 14px 34px -26px rgba(34,34,34,.4)}
+.kcp #investors>ol>li::before{content:counter(inv);position:absolute;top:16px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--kcp-gold);
+  display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* fit: green / red accents */
+.kcp #paths .card.outline{border:1px solid var(--kcp-line)}
+/* the site header is transparent on desktop; give it a solid backdrop on this page so it stays readable over the dark sections */
+body:has(.kcp) header{background:rgba(242,238,233,.96)!important}
+
+
+
+/* closing + talk-to-us */
+.kcp .closing{background:linear-gradient(135deg,#fdf3e4 0%,#f7e7b4 100%);border:1px solid #efd98a;box-shadow:0 24px 50px -30px rgba(34,34,34,.45)}
+.kcp #talk-to-us .wrap{text-align:center}
+.kcp #talk-to-us .row{justify-content:center}
+.kcp #talk-to-us .lead{margin-left:auto;margin-right:auto}
+
+/* FAQ */
+.kcp #faq{max-width:960px}
+.kcp #faq details{transition:box-shadow .2s ease,border-color .2s ease}
+.kcp #faq details:hover,.kcp #faq details[open]{border-color:#e8cf7a;box-shadow:0 14px 30px -22px rgba(34,34,34,.4)}
+
+/* KCP warm shades (2026-11-26): bold labels, tinted rows and softly shaded cards */
+.kcp #at-a-glance .facts{background:linear-gradient(180deg,#fffdf8 0%,#fbf5ea 100%);padding:12px;border-color:#eadfce!important}
+.kcp #at-a-glance .facts>div{border:0!important;border-radius:14px;padding:14px 18px;grid-template-columns:180px minmax(0,1fr)}
+.kcp #at-a-glance .facts>div:nth-child(odd){background:#fdf3e4!important}
+.kcp #at-a-glance .facts>div:nth-child(even){background:#fffaf3!important}
+.kcp #at-a-glance .facts>div+div{margin-top:6px}
+.kcp #at-a-glance .facts dt{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--kcp-ink)}
+.kcp #at-a-glance .facts dd{font-weight:500;color:#3a352e}
+.kcp #at-a-glance .facts>div:nth-child(4){background:linear-gradient(90deg,#f7e3a3 0%,#fdf3e4 100%)!important}
+.kcp #at-a-glance .facts>div:nth-child(4) dd{font-weight:700;color:var(--kcp-ink)}
+.kcp #at-a-glance .glance-stats>div:nth-child(1){background:linear-gradient(160deg,#3a3420 0%,#2a2928 70%)}
+.kcp #at-a-glance .glance-stats>div:nth-child(4){background:linear-gradient(160deg,#2a2928 30%,#34302a 100%)}
+
+/* softly shaded cards everywhere (light sections) */
+.kcp section:not(.dark) .card:not(.dark):not(.gold):not(.kcp-form){background:linear-gradient(180deg,#ffffff 0%,#fbf6ee 100%);border-color:#eadfce}
+.kcp .band:not(.dark) .card:not(.dark):not(.gold):not(.kcp-form){background:linear-gradient(180deg,#ffffff 0%,#fff8ec 100%)}
+.kcp #what-is-kdp-coaching>ul>li:not(:last-child){background:linear-gradient(180deg,#ffffff 0%,#fbf5ea 100%);border-color:#eadfce}
+.kcp #what-is-kdp-coaching>p:last-child{background:linear-gradient(135deg,#fffaf0 0%,#fdf0d6 100%);border-color:#efdcab}
+.kcp #kdp-numbers>ul>li{background:linear-gradient(180deg,#fffdf8 0%,#fbf3e3 100%);border-color:#eadfce}
+.kcp #kdp-numbers>ul>li:nth-child(1),.kcp #kdp-numbers>ul>li:nth-child(4){background:linear-gradient(180deg,#fff8e6 0%,#f9ebc6 100%);border-color:#efdcab}
+.kcp #investors>ol>li{background:linear-gradient(180deg,#ffffff 0%,#fbf5ea 100%);border-color:#eadfce}
+.kcp #faq details{background:linear-gradient(180deg,#ffffff 0%,#fcf8f1 100%)}
+.kcp #faq details[open]{background:linear-gradient(180deg,#fffaf0 0%,#fdf3e4 100%)}
+@media (max-width:560px){.kcp #at-a-glance .facts{padding:8px}.kcp #at-a-glance .facts>div{grid-template-columns:1fr;padding:12px 14px}}
+
+/* KCP FAQ two columns (2026-11-26): on desktop the questions sit in two columns, so there is far less scrolling. */
+@media (min-width:901px){
+  .kcp #faq{max-width:1240px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:14px;align-items:start}
+  .kcp #faq>*{grid-column:1/-1}
+  .kcp #faq>details{grid-column:auto;margin:0}
+}
+
+/* "Not a fit" list: a clean red cross instead of the tick (the tick is drawn with borders, so clear them) */
+.kcp .check.cross li::before{content:"\00d7";border:0;transform:none;width:auto;height:auto;left:4px;top:-1px;font-size:20px;font-weight:700;line-height:1.3;color:#a32d2d}
+.kcp .check:not(.cross) li::before{color:#3b6d11}
+
+/* KCP card tints + link buttons (2026-11-26) */
+/* gentle, different warm tints so neighbouring cards are easy to tell apart */
+.kcp #included .grid>.card:not(.dark):nth-child(4n+1),.kcp #paths .card:nth-child(4n+1),.kcp #amazon-ads .card:nth-child(3n+1){background:linear-gradient(180deg,#fffaf0 0%,#fbeccd 100%)!important;border-color:#efdcab!important}
+.kcp #included .grid>.card:not(.dark):nth-child(4n+2),.kcp #paths .card:nth-child(4n+2),.kcp #amazon-ads .card:nth-child(3n+2){background:linear-gradient(180deg,#fbfaf6 0%,#efeadf 100%)!important;border-color:#e0d6c6!important}
+.kcp #included .grid>.card:not(.dark):nth-child(4n+3),.kcp #paths .card:nth-child(4n+3),.kcp #amazon-ads .card:nth-child(3n+3){background:linear-gradient(180deg,#f9fbf5 0%,#e9efdf 100%)!important;border-color:#d9e2cb!important}
+.kcp #included .grid>.card:not(.dark):nth-child(4n+4),.kcp #paths .card:nth-child(4n+4){background:linear-gradient(180deg,#fdf8f5 0%,#f5e6de 100%)!important;border-color:#ecd7cc!important}
+.kcp #paths .card.outline{border-width:1px!important;border-style:solid!important;outline:0!important}
+
+/* links that lead somewhere become clear buttons */
+.kcp #paths .card{display:flex;flex-direction:column}
+.kcp #paths .card a,.kcp #amazon-ads p.mt a,.kcp #investors>p>a,.kcp #kdp-numbers>p>a,.kcp #what-is-kdp-coaching a{
+  display:inline-flex;align-items:center;gap:8px;margin-top:auto;align-self:flex-start;padding:10px 18px;border-radius:999px;
+  background:var(--kcp-ink);color:#fff!important;font-size:14px;font-weight:600;line-height:1.2;text-decoration:none!important;border:0!important;
+  transition:background .2s ease,transform .2s ease}
+.kcp #paths .card a:hover,.kcp #amazon-ads p.mt a:hover,.kcp #investors>p>a:hover,.kcp #kdp-numbers>p>a:hover{background:#000;transform:translateY(-1px)}
+.kcp #paths .card p{margin-bottom:18px}
+.kcp #paths .card a{white-space:nowrap;font-size:13.5px;padding:10px 16px}
+.kcp #amazon-ads p.mt a,.kcp #investors>p>a,.kcp #kdp-numbers>p>a{margin:10px 8px 0 0}

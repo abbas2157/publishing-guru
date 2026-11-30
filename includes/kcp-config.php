@@ -27,7 +27,7 @@ return [
     ],
 
     'seo' => [
-        'title'       => 'Amazon KDP Coaching Program: Launch a Book in 45 Days | Publishing Guru',
+        'title'       => 'Amazon KDP Coaching Program | Launch Your Book in 45 Days',
         'description' => 'Amazon KDP coaching with a done-for-you launch: our team publishes 1 to 3 books on your KDP account in 45 days while you learn Amazon Ads. From $1,150.',
         'og_title'    => 'Amazon KDP Coaching Program: Launch Your Book While You Learn',
         'h1'          => 'Amazon KDP Coaching Program: Launch Your Book While You Learn the Whole Process',
@@ -163,11 +163,11 @@ return [
      */
     'form' => [
         'service_options' => [
-            'p1'      => 'Program 1: 1 Book Launch',
-            'p2'      => 'Program 2: 2 Book Launch',
-            'p3'      => 'Program 3: 3 Books + 60 Days of Ads',
+            'p1'      => 'Program 1 · 1 book',
+            'p2'      => 'Program 2 · 2 books',
+            'p3'      => 'Program 3 · 3 books + ads',
             'webinar' => 'Free monthly webinar',
-            'unsure'  => 'Not sure yet: help me choose',
+            'unsure'  => 'Not sure yet, help me choose',
             'general' => 'General inquiry',
         ],
     ],

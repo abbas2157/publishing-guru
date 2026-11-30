@@ -79,7 +79,8 @@ function contact_handle(): void
     if ($phone !== '' && strlen(preg_replace('/\D/', '', $phone)) < 7) {
         $errors['phone'] = 'Please enter a valid phone number, or leave it blank.';
     }
-    if (mb_strlen($message) < 10) {
+    // The KDP Coaching Program form makes the message optional (empty is fine there; a short one is not).
+    if (mb_strlen($message) < 10 && !($message === '' && $field('source', 20) === 'kdp-coaching')) {
         $errors['message'] = $message === '' ? 'Please tell us a little about your project.' : 'Please add a few more details (at least 10 characters).';
     }
     if ($errors) {

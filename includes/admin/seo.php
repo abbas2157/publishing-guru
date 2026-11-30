@@ -3,6 +3,20 @@
  * SEO & content editor helpers (/admin/seo). Storage and rendering live in includes/cms.php.
  */
 
+// Polyfill: array_is_list() is PHP 8.1+, this server runs PHP 8.0.
+if (!function_exists('array_is_list')) {
+    function array_is_list(array $array): bool
+    {
+        $i = 0;
+        foreach ($array as $k => $_) {
+            if ($k !== $i++) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
 const SEO_TITLE_RANGE = [30, 60];
 const SEO_DESCRIPTION_RANGE = [70, 160];
 

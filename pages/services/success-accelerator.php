@@ -11,6 +11,7 @@
                 <h1 class="text-4xl lg:text-5xl font-bold mb-6">A-to-Z Book Creation Services</h1>
                 <p class="text-xl text-[#222]/90 mb-8 max-w-2xl mx-auto">Fast-track your publishing success with intensive support and everything you need to build a thriving book business.</p>
                 <p class="text-[#222]/80 text-lg">Complete publishing solution</p>
+                <p class="text-[#222]/80 text-base mt-4">This service is fully done for you. <a class="underline underline-offset-4 font-semibold" href="<?= url('/kdp-coaching-program') ?>">Want to learn too? See the KDP Coaching Program</a></p>
             </div>
         </div>
     </section>

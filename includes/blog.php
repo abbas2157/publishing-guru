@@ -717,7 +717,37 @@ function blog_post_schema(array $post): array
     if (!empty($post['tags'])) {
         $schema['keywords'] = implode(', ', $post['tags']);
     }
+    $faq = blog_faq_items($post['content'] ?? '');
+    if ($faq) {
+        $schema['hasPart'] = ['@type' => 'FAQPage', 'mainEntity' => $faq];
+    }
     return $schema;
+}
+
+/**
+ * Questions and answers from a post FAQ section: an H2 containing FAQ or
+ * Frequently Asked, followed by H3 question and paragraph answer pairs.
+ */
+function blog_faq_items(string $html): array
+{
+    if (!preg_match('/<h2[^>]*>[^<]*(FAQ|Frequently Asked)[^<]*<\/h2>/i', $html, $m, PREG_OFFSET_CAPTURE)) {
+        return [];
+    }
+    $rest = substr($html, $m[0][1] + strlen($m[0][0]));
+    $next = stripos($rest, '<h2');
+    if ($next !== false) {
+        $rest = substr($rest, 0, $next);
+    }
+    preg_match_all('/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/is', $rest, $pairs, PREG_SET_ORDER);
+    $items = [];
+    foreach ($pairs as $p) {
+        $q = trim(html_entity_decode(strip_tags($p[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $a = trim(html_entity_decode(strip_tags($p[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        if ($q !== '' && $a !== '') {
+            $items[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+    }
+    return $items;
 }
 
 function blog_feed(): void

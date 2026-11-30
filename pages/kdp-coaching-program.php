@@ -36,37 +36,41 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
     <p class="announce"><span class="pill sm">Free</span> Join our monthly webinar and see the Action Learning Program live. Next session: <?= kcp_val($p['webinar_next'], 'date, time ET') ?> <a href="<?= url('/kdp-coaching-program') ?>?program=webinar#contact">Reserve your seat</a></p>
 <?php endif; ?>
 
-    <nav class="wrap crumbs" aria-label="Breadcrumb">
-        <a href="<?= url('/') ?>">Home</a> › <a href="<?= url('/services') ?>">Services</a> › <span aria-current="page">KDP Coaching Program</span>
-    </nav>
-
+    
     <!-- 3. HERO -->
     <section id="hero" class="wrap hero">
         <div class="hero-copy">
             <?= kcp_note('Hero', 'Targets "amazon kdp coaching program" and "kdp coaching". The first paragraph is a complete answer that search engines and AI tools can quote.') ?>
-            <span class="pill">Action Learning Program</span>
+            
             <h1><?= e($c['seo']['h1']) ?></h1>
             <p class="lead">The Action Learning Program by <?= e($s['brand']) ?> is Amazon KDP coaching with a done-for-you launch. Our team researches, writes, designs and publishes 1, 2 or 3 books on your own KDP account within <?= $days ?> days, while you learn every step in live workshops, with special focus on Amazon Ads. Programs cost <?= e($priceList) ?>.</p>
             <div class="row">
                 <a class="btn gold" href="#programs">View Programs</a>
-                <a class="btn" href="#contact">Book Your Free Strategy Call</a>
+                <a class="btn" href="<?= url($L['book_call']) ?>">Book Your Free Strategy Call</a>
             </div>
-            <p class="small">No payment before your free discovery call · <?= $days ?> days from payment to launch · Your account, your copyright, your royalties</p>
-            <ul class="badges">
-                <li><b><?= $days ?> days</b> payment to delivery</li>
-                <li><b>1, 2 or 3 books</b> launched</li>
-                <li><b>Hands-on</b> Amazon Ads training</li>
-            </ul>
             <p class="byline">By <a href="#founder"><?= e($c['founder']['name']) ?></a>, <?= e($c['founder']['job_title']) ?>, <?= e($s['brand']) ?> · Updated <time datetime="<?= e($s['updated']) ?>"><?= e($updatedHuman) ?></time></p>
         </div>
-        <div class="path">
-            <p>Your <?= $days ?>-day path</p>
-            <ol>
-                <li><span><b>Research &amp; write</b>Profitable niche, keywords, manuscript</span></li>
-                <li><span><b>Design &amp; publish</b>Formatting, cover, A+ Content, KDP upload</span></li>
-                <li><span><b>Launch &amp; learn ads</b>Amazon Ads setup plus training workshops</span></li>
-            </ol>
-            <p class="path-tag">You don't just get a book. You learn how to do it again.</p>
+        <div class="hero-form" id="contact">
+            <p class="hero-form-title">Book your free strategy call</p>
+            <p class="small">No payment before the call. Tell us your goal and we'll help you choose the right program.</p>
+            <form class="card kcp-form space-y-6" data-contact-form="kdp-coaching">
+<input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                <div class="space-y-2"><label for="kcp-name">Name *</label><input type="text" id="kcp-name" name="name" placeholder="Your name" autocomplete="name" required value=""></div>
+                <div class="space-y-2"><label for="kcp-email">Email *</label><input type="email" id="kcp-email" name="email" placeholder="your.email@example.com" autocomplete="email" required value=""></div>
+                <div class="space-y-2"><label for="kcp-phone">Phone / WhatsApp</label><input type="tel" id="kcp-phone" name="phone" placeholder="Your phone number" autocomplete="tel" value=""></div>
+                <div class="space-y-2"><label id="kcp-service-label">I'm interested in</label><button type="button" role="combobox" aria-labelledby="kcp-service-label" aria-controls="select-content" aria-expanded="false" aria-autocomplete="none" dir="ltr" data-state="closed" class="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"><span style="pointer-events: none;"><?= e($c['form']['service_options'][$chosen]) ?></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 opacity-50" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><select aria-hidden="true" tabindex="-1" data-placeholder-text="Choose an option..." style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;">
+<?php foreach ($c['form']['service_options'] as $key => $label):
+    $priceTxt = '';
+    foreach ($progs as $x) {
+        if ($x['key'] === $key) { $priceTxt = ' · ' . kcp_money($x['price']); }
+    } ?>
+                    <option value="<?= e($key) ?>"<?= $chosen === $key ? ' selected' : '' ?>><?= e($label . $priceTxt) ?></option>
+<?php endforeach; ?>
+                </select></div>
+                <div class="space-y-2"><label for="kcp-message">Your goal (optional)</label><textarea id="kcp-message" name="message" rows="3" placeholder="Tell us about your book idea, your budget or what you want to learn"></textarea></div>
+                <div class="space-y-2"><label for="kcp-consent" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="kcp-consent" name="consent" value="1" style="width:auto;min-height:0;margin-top:5px"><span>I agree to be contacted by Publishing Guru about my request.</span></label></div>
+                <button class="btn primary" type="submit">Send My Request</button>
+            </form>
         </div>
     </section>
 
@@ -74,6 +78,18 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
     <section id="at-a-glance" class="wrap pt0">
         <?= kcp_note('At a glance', 'Use the same wording on Google Business Profile, LinkedIn, YouTube and the WhatsApp channel.') ?>
         <h2>The Program at a Glance</h2>
+        <div class="glance">
+            <div class="glance-panel">
+                <p class="glance-kicker">Key numbers</p>
+                <div class="glance-stats">
+                    <div><span class="glance-num"><?= e(kcp_money($min)) ?></span><span class="glance-label">Programs from, one-time</span></div>
+                    <div><span class="glance-num"><?= $days ?> days</span><span class="glance-label">From payment to launch</span></div>
+                    <div><span class="glance-num">1&ndash;3</span><span class="glance-label">Books launched for you</span></div>
+                    <div><span class="glance-num"><?= (int) $pr['flippa_transactions'] ?></span><span class="glance-label">Verified Flippa deals</span></div>
+                </div>
+                <p class="glance-note">Your KDP account, your copyright, your royalties.</p>
+                <a class="btn gold" href="#programs">Compare programs</a>
+            </div>
         <dl class="facts">
             <div><dt>What it is</dt><dd>Amazon KDP coaching combined with a done-for-you book launch</dd></div>
             <div><dt>Provider</dt><dd><?= e($s['legal_name']) ?>, <?= e(parse_url(SITE_URL, PHP_URL_HOST)) ?></dd></div>
@@ -94,6 +110,22 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
             <div><dt>Track record</dt><dd>Verified Flippa seller since <?= e($pr['flippa_since']) ?>: <?= (int) $pr['flippa_transactions'] ?> transactions, <?= e($pr['flippa_value']) ?> total, <?= e($pr['flippa_feedback']) ?> positive feedback<?= kcp_has($pr['flippa_as_of']) ? ' (as of ' . e($pr['flippa_as_of']) . ')' : ' ' . kcp_val(null, 'as of date') ?></dd></div>
             <div><dt>Contact</dt><dd><?= e($s['phone']) ?> (call or WhatsApp) · free strategy call</dd></div>
         </dl>
+        </div>
+    </section>
+
+    <!-- 7. WHAT IS KDP COACHING -->
+    <section id="what-is-kdp-coaching" class="wrap narrow">
+        <?= kcp_note('Definition block', 'Targets "what is kdp coaching" and "what does a kdp coach do".') ?>
+        <h2>What Is KDP Coaching?</h2>
+        <p><b>KDP coaching is personal guidance on publishing and selling books through Amazon Kindle Direct Publishing (KDP).</b> A KDP coach helps you choose a profitable niche, prepare a book readers want, publish it correctly and promote it with Amazon Ads, and answers your questions along the way.</p>
+        <p>Most KDP coaching falls into one of three types:</p>
+        <ul>
+            <li><b>Advice-only coaching:</b> calls or chat sessions where a coach reviews your plan. You do all the work yourself.</li>
+            <li><b>Courses:</b> recorded lessons that cover the process in general. Nobody works on your actual book.</li>
+            <li><b>Done-with-you coaching:</b> a team does the work on your real book while you learn. The Action Learning Program is this type.</li>
+        </ul>
+        <h3>Why “learn while we launch” works better for most beginners</h3>
+        <p>Most beginners get stuck in the same places: choosing a niche, formatting the file, writing a listing that converts and, above all, running Amazon Ads without losing money. A course explains these steps; it does not catch your mistakes. In this program you see each step done correctly on your own book, then repeat it yourself in the workshops. At the end you have a live book on Amazon <i>and</i> the skill to publish the next one.</p>
     </section>
 
     <!-- 5. VIDEOS -->
@@ -156,21 +188,6 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
 <?php endif; ?>
             </div>
         </div>
-    </section>
-
-    <!-- 7. WHAT IS KDP COACHING -->
-    <section id="what-is-kdp-coaching" class="wrap narrow">
-        <?= kcp_note('Definition block', 'Targets "what is kdp coaching" and "what does a kdp coach do".') ?>
-        <h2>What Is KDP Coaching?</h2>
-        <p><b>KDP coaching is personal guidance on publishing and selling books through Amazon Kindle Direct Publishing (KDP).</b> A KDP coach helps you choose a profitable niche, prepare a book readers want, publish it correctly and promote it with Amazon Ads, and answers your questions along the way.</p>
-        <p>Most KDP coaching falls into one of three types:</p>
-        <ul>
-            <li><b>Advice-only coaching:</b> calls or chat sessions where a coach reviews your plan. You do all the work yourself.</li>
-            <li><b>Courses:</b> recorded lessons that cover the process in general. Nobody works on your actual book.</li>
-            <li><b>Done-with-you coaching:</b> a team does the work on your real book while you learn. The Action Learning Program is this type.</li>
-        </ul>
-        <h3>Why “learn while we launch” works better for most beginners</h3>
-        <p>Most beginners get stuck in the same places: choosing a niche, formatting the file, writing a listing that converts and, above all, running Amazon Ads without losing money. A course explains these steps; it does not catch your mistakes. In this program you see each step done correctly on your own book, then repeat it yourself in the workshops. At the end you have a live book on Amazon <i>and</i> the skill to publish the next one.</p>
     </section>
 
     <!-- 8. PATHS -->
@@ -404,34 +421,16 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
     </section>
 
     <!-- 22. CONTACT FORM (posts to /api/contact, same as every form on the site) -->
-    <section id="contact" class="band"><div class="wrap">
+    <section id="talk-to-us" class="band"><div class="wrap">
         <?= kcp_note('Form', 'Posts to /api/contact and is stored in pg_queries, so these leads appear in /admin/queries next to every other enquiry.') ?>
         <h2>Book Your Free KDP Strategy Call</h2>
         <p class="lead">Tell us about your goal. We will reply<?= kcp_has($p['reply_time']) ? ' within ' . e($p['reply_time']) : ' quickly' ?> and help you choose the right program, or tell you honestly if KDP is not right for you.</p>
-        <div class="grid">
-            <div class="card">
-                <h3>Talk to us now</h3>
-                <p>Call or WhatsApp <a href="https://wa.me/<?= e($s['whatsapp']) ?>" rel="noopener" target="_blank"><?= e($s['phone']) ?></a>, or <a href="<?= url($L['book_call']) ?>">book a free call</a> at a time that suits you.</p>
-                <p class="small">Your details are only used to answer your request.<?php if (kcp_has($L['privacy'])): ?> <a href="<?= url($L['privacy']) ?>">Privacy policy</a>.<?php endif; ?></p>
-            </div>
-            <form class="card kcp-form space-y-6" data-contact-form="kdp-coaching">
-<input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-                <div class="space-y-2"><label for="kcp-name">Name *</label><input type="text" id="kcp-name" name="name" placeholder="Your name" autocomplete="name" required value=""></div>
-                <div class="space-y-2"><label for="kcp-email">Email *</label><input type="email" id="kcp-email" name="email" placeholder="your.email@example.com" autocomplete="email" required value=""></div>
-                <div class="space-y-2"><label for="kcp-phone">Phone / WhatsApp</label><input type="tel" id="kcp-phone" name="phone" placeholder="Your phone number" autocomplete="tel" value=""></div>
-                <div class="space-y-2"><label id="kcp-service-label">I'm interested in</label><button type="button" role="combobox" aria-labelledby="kcp-service-label" aria-controls="select-content" aria-expanded="false" aria-autocomplete="none" dir="ltr" data-state="closed" class="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"><span style="pointer-events: none;"><?= e($c['form']['service_options'][$chosen]) ?></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 opacity-50" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><select aria-hidden="true" tabindex="-1" data-placeholder-text="Choose an option..." style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;">
-<?php foreach ($c['form']['service_options'] as $key => $label):
-    $priceTxt = '';
-    foreach ($progs as $x) {
-        if ($x['key'] === $key) { $priceTxt = ' (' . kcp_money($x['price']) . ')'; }
-    } ?>
-                    <option value="<?= e($key) ?>"<?= $chosen === $key ? ' selected' : '' ?>><?= e($label . $priceTxt) ?></option>
-<?php endforeach; ?>
-                </select></div>
-                <div class="space-y-2"><label for="kcp-message">Your goal *</label><textarea id="kcp-message" name="message" rows="3" placeholder="Tell us about your book idea, your budget or what you want to learn" required></textarea></div>
-                <button class="btn primary" type="submit">Send My Request</button>
-            </form>
+        <div class="row">
+            <a class="btn gold" href="#contact">Send Your Request</a>
+            <a class="btn" href="<?= url($L['book_call']) ?>">Book a FREE call</a>
+            <a class="btn" href="https://wa.me/<?= e($s['whatsapp']) ?>" rel="noopener" target="_blank">WhatsApp <?= e($s['phone']) ?></a>
         </div>
+        <p class="small">Your details are only used to answer your request.<?php if (kcp_has($L['privacy'])): ?> <a href="<?= url($L['privacy']) ?>">Privacy policy</a>.<?php endif; ?></p>
     </div></section>
 
     <!-- 23. FAQ -->
