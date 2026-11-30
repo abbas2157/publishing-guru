@@ -145,15 +145,23 @@ function contact_header_safe(string $value): string
 }
 
 /**
- * Email a new enquiry to QUERY_NOTIFY_EMAIL. Never throws and never changes the reply the
- * visitor gets: a mail server problem must not look like a failed submission. Sending is off
- * when QUERY_NOTIFY_EMAIL is ''.
+ * Email a new enquiry to QUERY_NOTIFY_EMAIL: one address, or several separated by commas.
+ * Never throws and never changes the reply the visitor gets, because a mail server problem
+ * must not look like a failed submission. Sending is off when QUERY_NOTIFY_EMAIL is ''.
  */
 function contact_notify(array $q): void
 {
     if (!defined('QUERY_NOTIFY_EMAIL') || QUERY_NOTIFY_EMAIL === '') {
         return;
     }
+    // One address, or several separated by commas. Anything that is not a valid address is
+    // dropped rather than passed to the mail server.
+    $to = array_filter(array_map('trim', explode(',', QUERY_NOTIFY_EMAIL)), fn($a) => filter_var($a, FILTER_VALIDATE_EMAIL));
+    if (!$to) {
+        error_log('contact: QUERY_NOTIFY_EMAIL holds no valid address, so no notification was sent');
+        return;
+    }
+    $to = implode(', ', $to);
     $name = contact_header_safe($q['name']);
     $lines = [
         'A new enquiry came in through the ' . SITE_NAME . ' website.',
@@ -191,13 +199,13 @@ function contact_notify(array $q): void
     ];
     try {
         $sent = @mail(
-            QUERY_NOTIFY_EMAIL,
+            $to,
             '=?UTF-8?B?' . base64_encode(contact_header_safe($subject)) . '?=',
             implode("\n", $lines),
             implode("\r\n", $headers)
         );
         if (!$sent) {
-            error_log('contact: could not email the new enquiry to ' . QUERY_NOTIFY_EMAIL . ' (the query is still saved)');
+            error_log('contact: could not email the new enquiry to ' . $to . ' (the query is still saved)');
         }
     } catch (Throwable $e) {
         error_log('contact: notification email failed: ' . $e->getMessage());

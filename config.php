@@ -38,9 +38,10 @@ defined('ADMIN_USERNAME') || define('ADMIN_USERNAME', 'admin');
 defined('ADMIN_PASSWORD_HASH') || define('ADMIN_PASSWORD_HASH', '$2y$10$CzBIDTIDEOVWP9ISu0Z74.9DW7vFkQK0j.fR8Rbxsj5ePxIkREcyO');
 defined('ADMIN_DISPLAY_NAME') || define('ADMIN_DISPLAY_NAME', 'Publishing Guru Admin');
 
-// New enquiries are emailed here as well as stored for /admin/queries. Set it to '' to turn
-// the emails off. QUERY_NOTIFY_FROM must be an address on this domain, or the mail is likely
-// to be rejected or spam-filed; the visitor's own address goes in Reply-To.
+// New enquiries are emailed here as well as stored for /admin/queries. QUERY_NOTIFY_EMAIL
+// takes one address, or several separated by commas; set it to '' to turn the emails off.
+// QUERY_NOTIFY_FROM must be an address on this domain, or the mail is likely to be rejected
+// or spam-filed; it is the sender, not a second recipient. The visitor goes in Reply-To.
 defined('QUERY_NOTIFY_EMAIL') || define('QUERY_NOTIFY_EMAIL', 'abbas8156@gmail.com');
 defined('QUERY_NOTIFY_FROM') || define('QUERY_NOTIFY_FROM', 'website@publishinguru.com');
 
