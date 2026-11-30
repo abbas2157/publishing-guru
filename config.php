@@ -26,18 +26,27 @@ define('FB_PIXEL_ID', '1365172541683278');
 define('GA_MEASUREMENT_ID', 'G-21QZP3CCHC');
 define('CLARITY_PROJECT_ID', 'z15aqxrqir');
 
+// Server-specific settings (git-ignored). Loaded first so anything below can be overridden
+// per server: the admin login, the database credentials and the Google reporting keys.
+if (is_file(__DIR__ . '/config.local.php')) {
+    require __DIR__ . '/config.local.php';
+}
+
 // Admin dashboard login (/admin). Store only a password_hash() — never the plain password.
 // Generate a new hash with: php -r "echo password_hash('new-password', PASSWORD_DEFAULT);"
-define('ADMIN_USERNAME', 'admin');
-define('ADMIN_PASSWORD_HASH', '$2y$10$CzBIDTIDEOVWP9ISu0Z74.9DW7vFkQK0j.fR8Rbxsj5ePxIkREcyO');
-define('ADMIN_DISPLAY_NAME', 'Publishing Guru Admin');
+defined('ADMIN_USERNAME') || define('ADMIN_USERNAME', 'admin');
+defined('ADMIN_PASSWORD_HASH') || define('ADMIN_PASSWORD_HASH', '$2y$10$CzBIDTIDEOVWP9ISu0Z74.9DW7vFkQK0j.fR8Rbxsj5ePxIkREcyO');
+defined('ADMIN_DISPLAY_NAME') || define('ADMIN_DISPLAY_NAME', 'Publishing Guru Admin');
+
+// New enquiries are emailed here as well as stored for /admin/queries. Set it to '' to turn
+// the emails off. QUERY_NOTIFY_FROM must be an address on this domain, or the mail is likely
+// to be rejected or spam-filed; the visitor's own address goes in Reply-To.
+defined('QUERY_NOTIFY_EMAIL') || define('QUERY_NOTIFY_EMAIL', 'abbas8156@gmail.com');
+defined('QUERY_NOTIFY_FROM') || define('QUERY_NOTIFY_FROM', 'website@publishinguru.com');
 
 // MySQL / MariaDB: contact queries, page meta & content edits, FAQs and the blog.
 // Put each server's credentials in config.local.php (git-ignored, see config.local.example.php);
 // the defaults below match a stock XAMPP install. Tables are created on first use (includes/db.php).
-if (is_file(__DIR__ . '/config.local.php')) {
-    require __DIR__ . '/config.local.php';
-}
 defined('DB_HOST') || define('DB_HOST', '127.0.0.1');
 defined('DB_PORT') || define('DB_PORT', 3306);
 defined('DB_NAME') || define('DB_NAME', 'publishing_guru');

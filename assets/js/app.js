@@ -654,7 +654,7 @@
                     body: JSON.stringify(Object.assign({
                         source: kind,
                         service: service,
-                        website: field('website') ? field('website').value : '',
+                        pg_hp: field('pg_hp') ? field('pg_hp').value : '',
                         attribution: readAttribution()
                     }, data))
                 }).then(function (res) {

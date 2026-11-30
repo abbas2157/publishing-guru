@@ -60,8 +60,20 @@ function contact_handle(): void
     }
     $field = fn(string $key, int $max) => mb_substr(trim((string) (is_scalar($in[$key] ?? null) ? $in[$key] : '')), 0, $max);
 
-    // Honeypot: real visitors never see or fill this field.
-    if ($field('website', 200) !== '') {
+    // Which form this came from, checked against the whitelist once and reused below.
+    $source = in_array($field('source', 20), CONTACT_SOURCES, true) ? $field('source', 20) : 'contact';
+
+    // Honeypot. The field is named pg_hp, not "website": browsers autofill a field called
+    // "website" or "url" from the saved address profile even with autocomplete="off", which
+    // silently binned real enquiries. Hits are logged so a false positive is never invisible.
+    if ($field('pg_hp', 200) !== '') {
+        error_log(sprintf(
+            'contact: honeypot hit, message discarded (source=%s, email=%s, ip=%s, ua=%s)',
+            $source,
+            $field('email', 190),
+            $_SERVER['REMOTE_ADDR'] ?? '',
+            mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 120)
+        ));
         contact_respond(['ok' => true]);
     }
 
@@ -83,7 +95,7 @@ function contact_handle(): void
         $errors['phone'] = 'Please enter a valid phone number, or leave it blank.';
     }
     // The KDP Coaching Program form makes the message optional (empty is fine there; a short one is not).
-    if (mb_strlen($message) < 10 && !($message === '' && $field('source', 20) === 'kdp-coaching')) {
+    if (mb_strlen($message) < 10 && !($message === '' && $source === 'kdp-coaching')) {
         $errors['message'] = $message === '' ? 'Please tell us a little about your project.' : 'Please add a few more details (at least 10 characters).';
     }
     if ($errors) {
@@ -102,7 +114,7 @@ function contact_handle(): void
             . implode(', ', array_keys($attribution)) . ', created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '
             . implode(', ', array_fill(0, count($attribution), '?')) . ', ?)',
         [
-            in_array($field('source', 20), CONTACT_SOURCES, true) ? $field('source', 20) : 'contact',
+            $source,
             $field('service', 100),
             $name,
             $email,
@@ -114,5 +126,80 @@ function contact_handle(): void
             date('Y-m-d H:i:s'),
         ]
     );
+    contact_notify([
+        'source' => $source,
+        'service' => $field('service', 100),
+        'name' => $name,
+        'email' => $email,
+        'phone' => $phone,
+        'message' => $message,
+        'attribution' => $attribution,
+    ]);
     contact_respond(['ok' => true]);
+}
+
+/** One header line's worth of user input, with anything that could inject a header removed. */
+function contact_header_safe(string $value): string
+{
+    return trim(preg_replace('/[\r\n\x00]+/', ' ', $value));
+}
+
+/**
+ * Email a new enquiry to QUERY_NOTIFY_EMAIL. Never throws and never changes the reply the
+ * visitor gets: a mail server problem must not look like a failed submission. Sending is off
+ * when QUERY_NOTIFY_EMAIL is ''.
+ */
+function contact_notify(array $q): void
+{
+    if (!defined('QUERY_NOTIFY_EMAIL') || QUERY_NOTIFY_EMAIL === '') {
+        return;
+    }
+    $name = contact_header_safe($q['name']);
+    $lines = [
+        'A new enquiry came in through the ' . SITE_NAME . ' website.',
+        '',
+        'Form:     ' . ($q['source'] ?: 'contact'),
+        'Service:  ' . ($q['service'] !== '' ? $q['service'] : '-'),
+        'Name:     ' . $name,
+        'Email:    ' . $q['email'],
+        'Phone:    ' . ($q['phone'] !== '' ? $q['phone'] : '-'),
+        'Received: ' . date('D j M Y, H:i'),
+        '',
+        'Message:',
+        $q['message'] !== '' ? $q['message'] : '(none given)',
+    ];
+    $came = array_filter([
+        'Campaign' => trim(($q['attribution']['utm_source'] ?? '') . ' ' . ($q['attribution']['utm_campaign'] ?? '')),
+        'Landing page' => $q['attribution']['landing_page'] ?? '',
+        'Referrer' => $q['attribution']['referrer'] ?? '',
+    ]);
+    if ($came) {
+        $lines[] = '';
+        $lines[] = 'Where they came from:';
+        foreach ($came as $label => $value) {
+            $lines[] = '  ' . $label . ': ' . $value;
+        }
+    }
+    $lines[] = '';
+    $lines[] = 'Open it in the dashboard: ' . SITE_URL . '/admin/queries';
+
+    $subject = 'New enquiry: ' . ($q['service'] !== '' ? $q['service'] : 'website form') . ' - ' . $name;
+    $headers = [
+        'From: ' . SITE_NAME . ' <' . QUERY_NOTIFY_FROM . '>',
+        'Reply-To: ' . contact_header_safe($q['email']),
+        'Content-Type: text/plain; charset=UTF-8',
+    ];
+    try {
+        $sent = @mail(
+            QUERY_NOTIFY_EMAIL,
+            '=?UTF-8?B?' . base64_encode(contact_header_safe($subject)) . '?=',
+            implode("\n", $lines),
+            implode("\r\n", $headers)
+        );
+        if (!$sent) {
+            error_log('contact: could not email the new enquiry to ' . QUERY_NOTIFY_EMAIL . ' (the query is still saved)');
+        }
+    } catch (Throwable $e) {
+        error_log('contact: notification email failed: ' . $e->getMessage());
+    }
 }
