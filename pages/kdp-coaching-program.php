@@ -54,7 +54,7 @@ $chosen = isset($_GET['program'], $c['form']['service_options'][$_GET['program']
             <p class="hero-form-title">Book your free strategy call</p>
             <p class="small">No payment before the call. Tell us your goal and we'll help you choose the right program.</p>
             <form class="card kcp-form space-y-6" data-contact-form="kdp-coaching">
-<input type="text" name="pg_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div style="display:none" aria-hidden="true"><input type="text" name="pg_hp" value="" tabindex="-1" autocomplete="off"></div>
                 <div class="space-y-2"><label for="kcp-name">Name *</label><input type="text" id="kcp-name" name="name" placeholder="Your name" autocomplete="name" required value=""></div>
                 <div class="space-y-2"><label for="kcp-email">Email *</label><input type="email" id="kcp-email" name="email" placeholder="your.email@example.com" autocomplete="email" required value=""></div>
                 <div class="space-y-2"><label for="kcp-phone">Phone / WhatsApp</label><input type="tel" id="kcp-phone" name="phone" placeholder="Your phone number" autocomplete="tel" value=""></div>
